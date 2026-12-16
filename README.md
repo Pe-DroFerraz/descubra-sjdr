@@ -2,6 +2,15 @@
 
 PWA turística com frontend público conectado ao Supabase: Home, mapa Leaflet, catálogo, detalhes de lugares, roteiros, favoritos, agenda e dicas. Sem Cloud configurado ou dados publicados reais, mostra estados de indisponibilidade/vazio; não substitui dados por demonstração. Configuração e limites em [docs/ETAPA2.md](docs/ETAPA2.md).
 
+## Roteiro de avaliação local
+
+| Rota | O que verificar | Fonte dos dados |
+| --- | --- | --- |
+| `/estudio` | Alterar a identidade visual e restaurar uma versão | Exemplos e preferências locais |
+| `/painel-demo` | Abrir Interessados, selecionar o café e alternar entre fichas | Cadastros fictícios, sem gravação no banco |
+
+O CRM guarda instantes em UTC e exibe o retorno no fuso do navegador. A suíte de [operações administrativas](tests/e2e/admin-operations.spec.ts) verifica a troca de dia em São Paulo e o isolamento das notas entre fichas.
+
 ## Desenvolvimento
 
 Node.js **22.12+** (validado com 24) e npm. O frontend inicia sem credenciais, com catálogo indisponível e favoritos locais funcionais:
