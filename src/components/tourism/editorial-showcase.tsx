@@ -27,6 +27,6 @@ export function EditorialShowcase() {
         <a className="photo-credit" href={commonsAttribution(place.file)} target="_blank" rel="noopener noreferrer"><Camera size={12}/> Foto: Wikimedia Commons · autoria e licença</a>
       </article>)}
     </div>
-    <p className="mt-4 text-xs text-colonial/60">Créditos e condições de reutilização disponíveis no link de cada fotografia. A galeria é uma apresentação editorial, independente do carregamento do catálogo.</p>
+    <p className="mt-4 text-xs text-colonial/80">Créditos e condições de reutilização disponíveis no link de cada fotografia. A galeria é uma apresentação editorial, independente do carregamento do catálogo.</p>
   </section>;
 }
