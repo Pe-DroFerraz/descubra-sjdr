@@ -23,3 +23,23 @@ test('admin demo exercises CRM stage selection and commercial moderation in isol
  await expect(page.getByLabel('Mapa de atrações e referências do centro histórico')).toBeVisible();
  await expect(page.getByText(/Igreja de São Francisco de Assis/).first()).toBeVisible();
 });
+
+test.describe('Ficha do interessado', () => {
+  test.use({ timezoneId: 'America/Sao_Paulo' });
+
+  test('isola notas e exibe o retorno no dia local ao trocar de interessado', async ({ page }) => {
+    await page.goto('/painel-demo');
+    await page.getByRole('button', { name: 'Interessados' }).click();
+    const cafe = page.getByRole('button', { name: /Café do Largo/ });
+    await cafe.click();
+    const retorno = page.getByLabel('Próximo retorno');
+    const nota = page.getByLabel('Nota de acompanhamento');
+    await expect(retorno).toHaveValue('2026-11-03T22:00');
+    await nota.fill('Proposta exclusiva do café');
+    await cafe.click();
+    await expect(nota).toHaveValue('Proposta exclusiva do café');
+    await page.getByRole('button', { name: /Pousada da Serra/ }).click();
+    await expect(nota).toHaveValue('');
+    await expect(retorno).toHaveValue('');
+  });
+});
