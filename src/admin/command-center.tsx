@@ -88,6 +88,14 @@ function Overview({data,setPage}:{data:Data;setPage:(s:Section)=>void}){
   </section>
  </>;
 }
+function toDatetimeLocal(value: string | null): string {
+  if (!value) return '';
+
+  const date = new Date(value);
+  const localTime = date.getTime() - date.getTimezoneOffset() * 60_000;
+  return new Date(localTime).toISOString().slice(0, 16);
+}
+
 function Leads({data,demoMode,refresh}:{data:Data;demoMode:boolean;refresh:()=>Promise<void>}){
  const [query,setQuery]=useState('');const [stage,setStage]=useState('all');const [current,setCurrent]=useState<string|null>(null);
  const [note,setNote]=useState('');const [follow,setFollow]=useState('');const [message,setMessage]=useState('');
@@ -129,7 +137,7 @@ function Leads({data,demoMode,refresh}:{data:Data;demoMode:boolean;refresh:()=>P
  }
  return <><div className="oc-section-title"><span className="oc-eyebrow">GESTÃO DE RELACIONAMENTO</span><h2>Converse com quem quer fazer parte.</h2><p>Busque, classifique e acompanhe interessados vindos do formulário público.</p></div>
   <div className="oc-lead-tools"><label><Search size={16}/><input aria-label="Pesquisar interessados" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Empresa, e-mail ou contato"/></label><select aria-label="Filtrar etapa" value={stage} onChange={e=>setStage(e.target.value)}><option value="all">Todas as etapas</option>{stages.map(x=><option key={x} value={x}>{stageLabels[x]}</option>)}</select></div>
-  <div className="oc-lead-area"><div className="oc-lead-items">{filtered.length?filtered.map(lead=><button key={lead.id} className={current===lead.id?'active':''} onClick={()=>{setCurrent(lead.id);setFollow(lead.follow_up_at?new Date(lead.follow_up_at).toISOString().slice(0,16):'');setMessage('')}}><span className="oc-avatar">{lead.name.slice(0,1)}</span><span><strong>{lead.name}</strong><small>{lead.contact_name??lead.contact}</small><time>{formatDate(lead.created_at)}</time></span><i className={stageStatus(draftStages[lead.id]??lead.stage)}>{stageLabels[draftStages[lead.id]??lead.stage]}</i></button>):<p className="oc-empty">Não há interessados neste filtro.</p>}</div>
+  <div className="oc-lead-area"><div className="oc-lead-items">{filtered.length?filtered.map(lead=><button key={lead.id} className={current===lead.id?'active':''} onClick={()=>{setCurrent(lead.id);setFollow(toDatetimeLocal(lead.follow_up_at));setMessage('')}}><span className="oc-avatar">{lead.name.slice(0,1)}</span><span><strong>{lead.name}</strong><small>{lead.contact_name??lead.contact}</small><time>{formatDate(lead.created_at)}</time></span><i className={stageStatus(draftStages[lead.id]??lead.stage)}>{stageLabels[draftStages[lead.id]??lead.stage]}</i></button>):<p className="oc-empty">Não há interessados neste filtro.</p>}</div>
    <div className="oc-lead-detail">{selected?<><header><button aria-label="Fechar interessado" onClick={()=>setCurrent(null)}><X size={18}/></button><span className="oc-eyebrow">FICHA COMERCIAL</span><h3>{selected.name}</h3><p>{selected.contact_name??'Contato não informado'}</p></header>
     <dl><div><dt>E-mail ou contato</dt><dd>{selected.contact}</dd></div><div><dt>Telefone</dt><dd>{selected.phone||'Não informado'}</dd></div><div><dt>Plano</dt><dd>{selected.plan_slug||'Não definido'}</dd></div><div><dt>Recebido em</dt><dd>{formatDate(selected.created_at)}</dd></div></dl><blockquote>{selected.message||'Nenhuma mensagem informada.'}</blockquote>
     <label className="oc-label">Etapa comercial<select aria-label="Etapa comercial" value={draftStages[selected.id]??selected.stage} disabled={busy} onChange={e=>void setLeadStage(selected,e.target.value)}>{stages.map(x=><option key={x} value={x}>{stageLabels[x]}</option>)}</select></label>
