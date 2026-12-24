@@ -1,3 +1,4 @@
+import { cityMessages } from './components/tourism/city-messages';
 import { adminMessages } from './admin/messages';
 import { catalogMessages } from './components/tourism/messages';
 import i18n from 'i18next';
@@ -22,6 +23,7 @@ void i18n.use(initReactI18next).init({
       translation: {
         ...adminMessages.pt,
         ...catalogMessages.pt,
+        city: cityMessages.pt,
         auth: {
   "signIn": "Entrar",
   "signInIntro": "Acesse sua conta com segurança. O catálogo turístico continua aberto a todos.",
@@ -214,6 +216,7 @@ void i18n.use(initReactI18next).init({
       translation: {
         ...adminMessages.en,
         ...catalogMessages.en,
+        city: cityMessages.en,
         auth: {
   "signIn": "Sign in",
   "signInIntro": "Access your account securely. The tourist catalog remains open to everyone.",
@@ -405,6 +408,7 @@ void i18n.use(initReactI18next).init({
       translation: {
         ...adminMessages.es,
         ...catalogMessages.es,
+        city: cityMessages.es,
         auth: {
   "signIn": "Entrar",
   "signInIntro": "Accede a tu cuenta de forma segura. El catálogo turístico sigue abierto a todos.",

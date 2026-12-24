@@ -96,7 +96,7 @@ test('search, place details, save, persist, translation and mobile navigation', 
   await api(page);
   await page.goto('/');
   await expect(
-    page.getByRole('heading', { name: /Uma cidade para sentir/ }),
+    page.getByRole('heading', { name: /^São João del-Rei$/ }),
   ).toBeVisible();
   await page
     .getByRole('textbox', {
@@ -328,7 +328,7 @@ test('home is responsive and passes automated WCAG checks', async ({
 }) => {
   await api(page);
   await page.goto('/');
-  await expect(page.getByRole('link',{name:/Comece a explorar/})).toBeVisible();
+  await expect(page.getByRole('link',{name:/^Atrações$/})).toBeVisible();
   const desktop = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
     .analyze();
@@ -395,4 +395,15 @@ test('a captação exige consentimento e confirmação do servidor',async ({page
   await page.getByRole('button',{name:'Enviar interesse'}).click();
   await expect(page.getByText(/Solicitação recebida/)).toBeVisible();
   await expect(consent).not.toBeChecked();
+});
+
+test('a página inicial salva uma atração publicada e mantém a escolha na viagem', async ({ page }) => {
+  await api(page);
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto('/');
+  const sight = page.getByRole('region', { name: 'Lugares para visitar' });
+  await sight.getByRole('button', { name: 'Salvar lugar' }).click();
+  await expect(sight.getByRole('button', { name: 'Remover dos favoritos' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('banner').getByRole('link', { name: 'Minha viagem' }).click();
+  await expect(page.getByRole('link', { name: 'Igreja de teste' })).toBeVisible();
 });

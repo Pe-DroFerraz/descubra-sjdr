@@ -3,9 +3,9 @@ import { test, expect } from '@playwright/test';
 test('homepage provides full editorial experiences when Supabase is offline', async ({page})=>{
   await page.route('http://127.0.0.1:54399/**',route=>route.abort());
   await page.goto('/');
-  await expect(page.getByRole('heading',{name:/Uma cidade para sentir/})).toBeVisible();
-  await expect(page.getByRole('heading',{name:/Existe um São João/})).toBeVisible();
-  await expect(page.locator('.destination-mosaic .visual-photo img')).toHaveCount(4);
+  await expect(page.getByRole('heading',{name:/^São João del-Rei$/})).toBeVisible();
+  await expect(page.getByRole('heading',{name:/O que fazer/})).toBeVisible();
+  await expect(page.locator('.city-photos .visual-photo img')).toHaveCount(4);
   await expect(page.getByRole('link',{name:/Ver mapa da cidade/})).toBeVisible();
   await expect(page.getByRole('link',{name:/Abrir mapa em tela cheia/})).toBeVisible();
   await page.setViewportSize({width:390,height:844});
@@ -81,7 +81,7 @@ test('guia em celular abre ficha e volta ao marcador sem Supabase nem imagens ex
   await expect(page.locator('.editorial-explore-card')).toHaveCount(1);
   await page.getByRole('link',{name:/Conhecer lugar/}).click();
   const photo=page.locator('.gallery-main img');
-  await expect(photo).toHaveAttribute('src','/fotos/francisco.jpg');
+  await expect(photo).toHaveAttribute('src','/fotos/praca.jpg');
   await expect.poll(()=>photo.evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(900);
   await page.getByRole('link',{name:'Ver no mapa',exact:true}).click();
   await expect(page.locator('.leaflet-popup-content strong')).toContainText('São Francisco');
@@ -92,14 +92,14 @@ test('guia em celular abre ficha e volta ao marcador sem Supabase nem imagens ex
 test('todas as fotografias editoriais são arquivos decodificáveis, sem depender do Commons',async ({page})=>{
   await page.route('https://**/*',r=>r.abort());
   await page.goto('/');
-  const sizes=await page.evaluate(async()=>Promise.all(['francisco','pilar','carmo','museum','station','trem','serra'].map(async key=>{
+  const sizes=await page.evaluate(async()=>Promise.all(['rosario','praca','ponte','catedral','francisco','pilar','carmo','museum','station','trem','serra'].map(async key=>{
     const image=new Image();
     image.src='/fotos/'+key+'.jpg';
     await image.decode();
     return image.naturalWidth;
   })));
   expect(sizes.every(width=>width>=960)).toBe(true);
-  await expect(page.locator('.destination-hero-image img')).toHaveAttribute('src','/fotos/francisco.jpg');
+  await expect(page.locator('.postcard-image[aria-hidden=false] img')).toHaveAttribute('src','/fotos/rosario.jpg');
 });
 
 test('sem WebGL o mapa permanece navegável e permite uma nova tentativa',async ({page})=>{
@@ -112,4 +112,90 @@ test('sem WebGL o mapa permanece navegável e permite uma nova tentativa',async 
   await expect(page.getByRole('button',{name:'Ativar 3D'})).toBeEnabled();
   await expect(page.getByTitle('Mapa de São João del-Rei')).toBeVisible();
   await expect(page.locator('.map3d-flat .leaflet-marker-icon')).toHaveCount(5);
+});
+
+test('cartões-postais respondem a teclado, toque e botões e abrem o destino selecionado', async ({ page }) => {
+  await page.route('http://127.0.0.1:54399/**', r => r.abort());
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto('/');
+  const cards = page.getByRole('region', { name: /Cartões-postais/ });
+  const next = cards.getByRole('button', { name: 'Próxima foto' });
+  const current = cards.getByRole('link');
+  await expect(current).toHaveAttribute('href', '/mapa');
+  await cards.getByRole('button', { name: 'Foto anterior' }).click();
+  await expect(current).toContainText('Museu Regional');
+  await next.press('ArrowRight');
+  await expect(current).toContainText('Centro Histórico');
+  await next.click();
+  await expect(current).toContainText('São Francisco de Assis');
+  await cards.evaluate(element => {
+    function swipe(dx: number, dy: number) {
+      for (const kind of ['touchstart','touchend']) {
+        const touch = new Touch({
+          target: element, identifier: 1,
+          clientX: 200 + (kind === 'touchend' ? dx : 0),
+          clientY: 120 + (kind === 'touchend' ? dy : 0),
+        });
+        element.dispatchEvent(new TouchEvent(kind, {
+          bubbles: true, touches: kind === 'touchstart' ? [touch] : [], changedTouches: [touch],
+        }));
+      }
+    }
+    swipe(-45, 120);
+    swipe(-145, 12);
+  });
+  await expect(current).toContainText('Maria-Fumaça');
+  await current.click();
+  await expect(page).toHaveURL(/roteiros\/guias\/trilhos-memorias-e-cidade/);
+  await expect(page.getByRole('heading', { name: /Entre trilhos/ })).toBeVisible();
+});
+
+test('a busca sugere fichas sem acentos e permite sair com Escape ou abrir por toque', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 660 }, locale: 'pt-BR', hasTouch: true });
+  try {
+    await page.route('http://127.0.0.1:54399/**', r => r.abort());
+    await page.goto('/');
+    const input = page.getByRole('textbox', { name: /Buscar lugares/ });
+    await input.fill('sao francisco');
+    const options = page.getByRole('navigation', { name: 'Sugestões de busca' });
+    await expect(options.getByRole('link')).toHaveCount(1);
+    await input.press('Escape');
+    await expect(options).toHaveCount(0);
+    await input.fill('museu regional');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await options.getByRole('link', { name: 'Museu Regional' }).tap();
+    await expect(page).toHaveURL(/lugares\/museu-regional-sao-joao-del-rei/);
+  } finally {
+    await page.close();
+  }
+});
+
+test('seletor de passeios mostra o tempo e as paradas do roteiro que será aberto', async ({ page }) => {
+  await page.route('http://127.0.0.1:54399/**', r => r.abort());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const section = page.getByRole('region', { name: 'Escolha seu passeio' });
+  await expect(section.getByText(/3h de visita estimada/)).toBeVisible();
+  await section.getByRole('button', { name: 'De trem' }).click();
+  await expect(section.getByText(/4h35 de visita estimada/)).toBeVisible();
+  await expect(section.getByRole('listitem')).toHaveCount(4);
+  await section.getByRole('button', { name: 'Igrejas' }).click();
+  await expect(section.getByText('Igreja do Rosário')).toBeVisible();
+  await expect(section.getByText(/2h20 de visita estimada/)).toBeVisible();
+  await section.getByRole('link', { name: 'Explorar roteiro' }).click();
+  await expect(page).toHaveURL(/roteiros\/guias\/igrejas-sinos-e-tradicoes/);
+});
+
+test('mapa compacto carrega ao chegar à seção e mantém os atalhos disponíveis', async ({ page }) => {
+  await page.route('http://127.0.0.1:54399/**', r => r.abort());
+  await page.route('https://**/*', r => r.abort());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.getByRole('navigation', { name: 'Atalhos do guia' }).getByRole('link')).toHaveCount(4);
+  await expect(page.locator('.destination-map-canvas')).toHaveCount(0);
+  await page.getByRole('heading', { name: 'São João no mapa' }).scrollIntoViewIfNeeded();
+  await expect(page.locator('.destination-map-canvas .leaflet-marker-icon')).toHaveCount(5);
+  await page.getByRole('button', { name: 'Igrejas', exact: true }).last().click();
+  await expect(page.locator('.destination-map-canvas .leaflet-marker-icon')).toHaveCount(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

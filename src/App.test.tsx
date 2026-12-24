@@ -33,11 +33,11 @@ describe('tourist application without Cloud configuration', () => {
     // A cold lazy import can exceed Testing Library's 1 s default under CI load.
     await screen.findByRole(
       'heading',
-      { name: /Uma cidade para sentir/ },
+      { name: /^São João del-Rei$/ },
       { timeout: 3000 },
     );
     expect(await screen.findByRole('link', { name: /Ver mapa da cidade/ })).toBeTruthy();
-    expect(await screen.findByRole('heading', { name: /Seus próximos dias/ })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: /Escolha seu passeio/ })).toBeTruthy();
     expect(screen.queryByText(/DEMONSTRAÇÃO/)).toBeNull();
   });
   it('provides an honest configuration error instead of sample places', async () => {

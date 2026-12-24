@@ -17,6 +17,11 @@ describe('Guia da cidade', () => {
     expect(searchGuide([],'frei orlando','todos',[])[0].slug).toBe('igreja-sao-francisco-de-assis-sjdr');
     expect(searchGuide([],'frei orlando','experiencias',[])).toHaveLength(0);
   });
+  it('encontra a Maria-Fumaça com e sem acento ou hífen', () => {
+    for (const query of ['Maria-Fumaça', 'maria fumaca', 'maria  fumaça']) {
+      expect(searchGuide([], query, 'todos', []).map(p => p.slug)).toEqual(['museu-ferroviario-estacao-efom']);
+    }
+  });
   it('escolhe a primeira foto utilizável sem reordenar os dados', () => {
     const place_photos=['c.jpg','b.jpg',''].map((storage_path,i)=>({storage_path,alt_text:'Foto',position:3-i}));
     expect(cover({place_photos})?.storage_path).toBe('b.jpg');

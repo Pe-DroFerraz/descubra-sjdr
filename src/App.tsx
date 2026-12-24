@@ -1,13 +1,15 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Heart, MapPinned, Menu, X } from 'lucide-react';
+import { ArrowRight, Heart, Menu, X } from 'lucide-react';
+import { BellMark } from './components/tourism/city-art';
 import { ClockProvider } from './hooks/clock';
 import { TripProvider, useTrip } from './trip-context';
 import { AuthProvider } from './auth/context';
 import { Page } from './components/tourism/common';
 import './styles/editorial.css';
 import './styles/soft-destination.css';
+import './styles/city-navigation.css';
 const Admin = lazy(() => import('./admin/panel'));
 const DesignStudio = lazy(() => import('./pages/design-studio'));
 const AdminDemo = lazy(() => import('./admin/demo'));
@@ -48,12 +50,12 @@ const EventDetail = lazy(() =>
 const Tips = lazy(() => import('./pages/tips'));
 const Trip = lazy(() => import('./pages/trip'));
 const navigation = [
-  ['/explorar','Explorar'],
-  ['/mapa','Mapa'],
+  ['/explorar','city.explore'],
+  ['/mapa','map'],
   ['/roteiros','routes'],
   ['/eventos','events'],
-  ['/planejar','Planejar'],
-  ['/anuncie','Anuncie'],
+  ['/planejar','city.plan'],
+  ['/anuncie','city.advertise'],
 ] as const;
 function Layout() {
   const { t, i18n } = useTranslation();
@@ -82,12 +84,10 @@ function Layout() {
       <a className="skip-link" href="#main">
         {t('skip')}
       </a>
-      <header className="site-header">
+      <header className="site-header city-header">
         <div className="header-inner">
           <Link to="/" className="brand" aria-label="Descubra SJDR">
-            <span className="brand-icon">
-              <span className="brand-mono">sj.</span>
-            </span>
+            <BellMark />
             <span>
               descubra<span className="brand-city">SÃO JOÃO DEL-REI</span>
             </span>
@@ -100,7 +100,6 @@ function Layout() {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <Link to="/mapa" className="header-map-cta"><MapPinned size={17}/> Mapa da cidade</Link>
             <label className="language-select">
               <span className="sr-only">{t('language')}</span>
               <select
@@ -145,7 +144,7 @@ function Layout() {
                 {t(key)}
               </NavLink>
             ))}
-            <NavLink to="/mapa-3d">Mapa em 3D</NavLink>
+            <NavLink to="/mapa-3d">{t('city.map3d')}</NavLink>
           </nav>
         )}
       </header>
@@ -206,12 +205,12 @@ function Layout() {
           </Routes>
         </Suspense>
       </main>
-      <footer className="site-footer">
+      <footer className="site-footer city-footer">
         <div className="page-shell">
           <div className="footer-grid">
             <div>
               <Link to="/" className="brand">
-                <span className="brand-mono">sj.</span>
+                <BellMark />
                 <span>
                   descubra<span className="brand-city">SÃO JOÃO DEL-REI</span>
                 </span>
@@ -232,7 +231,7 @@ function Layout() {
               <Link to="/favoritos">{t('favorites')}</Link>
               <Link to="/conta">{t('auth.account')}</Link>
               <Link to="/servicos-oficiais">Serviços oficiais</Link>
-              <Link to="/mapa-3d">Mapa 3D</Link>
+              <Link to="/mapa-3d">{t('city.map3d')}</Link>
               <Link to="/editais">Editais</Link>
               <Link to="/lugares">Catálogo turístico</Link>
             </nav>
