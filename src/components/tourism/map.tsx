@@ -1,3 +1,4 @@
+import { addStreets, osmCredit, osmTiles } from './streets';
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet.markercluster';
@@ -6,6 +7,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import { useTranslation } from 'react-i18next';
 import type { Place } from '../../data/schema';
+import { CURATED_MAP_POINTS } from '../../data/map-landmarks';
 import { coordinates, translated } from '../../lib/tourism';
 export default function TouristMap({
   places,
@@ -29,11 +31,12 @@ export default function TouristMap({
       [-21.135, -44.262],
       14,
     );
+    addStreets(L, map);
     const tiles = L.tileLayer(
-      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      osmTiles,
       {
         attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+          osmCredit,
         maxZoom: 19,
       },
     ).addTo(map);
@@ -41,7 +44,7 @@ export default function TouristMap({
     const cluster = L.markerClusterGroup({ showCoverageOnHover: false });
     const points: L.LatLngExpression[] = [];
     for (const place of places) {
-      const point = coordinates(place);
+      const point = coordinates(place) ?? CURATED_MAP_POINTS.find(p=>p.id===place.slug);
       if (!point) continue;
       points.push([point.lat, point.lng]);
       const content = translated(

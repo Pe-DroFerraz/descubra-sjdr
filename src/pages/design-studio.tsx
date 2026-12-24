@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type FormEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Bookmark, Check, CheckCircle2, ChevronDown, Clock3, Compass, Copy, Download, FileText, Heart, Layers3, LayoutGrid, MapPin, Menu, Monitor, MousePointer2, Palette, RotateCcw, Save, Search, Settings2, Share2, ShieldCheck, Smartphone, SlidersHorizontal, Sparkles, Tablet, Type, Upload, X } from 'lucide-react';
-import { commonsImage, journeys, topics, type PhotoKey } from '../data/editorial';
+import { localImage, journeys, topics, type PhotoKey } from '../data/editorial';
 import { CURATED_MAP_POINTS } from '../data/map-landmarks';
 import 'leaflet/dist/leaflet.css';
 import '../styles/design-studio.css';
@@ -93,9 +93,10 @@ function readApproval():boolean{
  }catch{return false;}
 }
 function Photo({id,alt,className=''}:{id:PhotoKey;alt:string;className?:string}){
- const [failed,setFailed]=useState(false);
+ const [broken,setBroken]=useState<PhotoKey>();
+ const failed=broken===id;
  return <div className={'st-photo '+className} style={{background:failed?'linear-gradient(140deg,#c9c6b9,#738e7d)':'#c9d0c4'}}>
-   {!failed&&<img src={commonsImage(id,1280)} loading="lazy" decoding="async" alt={alt} onError={()=>setFailed(true)}/>}
+   {!failed&&<img src={localImage(id)} loading="lazy" decoding="async" alt={alt} onError={()=>setBroken(id)}/>}
  </div>;
 }
 function StudioMap({onPlace}:{onPlace:(name:string)=>void}){

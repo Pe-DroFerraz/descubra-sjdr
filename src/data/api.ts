@@ -40,7 +40,7 @@ async function collect<T extends z.ZodTypeAny>(
       .select(columns)
       .order('id')
       .range(offset, offset + 199)
-      .abortSignal(signal);
+      .abortSignal(AbortSignal.any([signal, AbortSignal.timeout(9000)]));
     if (content) query = query.eq('status', 'published').eq('is_demo', false);
     else query = query.eq('published', true);
     const { data, error } = await query;

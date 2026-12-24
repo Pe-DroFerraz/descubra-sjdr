@@ -1,3 +1,6 @@
+import { CURATED_MAP_POINTS } from '../data/map-landmarks';
+import { guideEntry } from '../data/guide';
+import { GuideDetail } from '../components/tourism/guide-detail';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -32,8 +35,11 @@ import { MapPanel } from '../components/tourism/map-panel';
 import { useClock } from '../hooks/clock';
 import { useShare } from '../hooks/share';
 export default function PlaceDetail() {
-  const now = useClock();
   const { slug } = useParams();
+  return <PlaceView key={slug} slug={slug}/>;
+}
+function PlaceView({slug}:{slug?:string}) {
+  const now = useClock();
   const { t, i18n } = useTranslation();
   const places = usePlaces(),
     categories = useCategories(),
@@ -42,7 +48,10 @@ export default function PlaceDetail() {
   const sharing = useShare();
   const place = places.data?.find((p) => p.slug === slug);
   const details = useDetails(place?.id);
-  if (places.isPending || places.error)
+  const entry = guideEntry(slug);
+  if (!place && entry)
+    return <GuideDetail entry={entry} retry={places.error ? () => void places.refetch() : undefined}/>;
+  if (!place && (places.isPending || places.error))
     return (
       <Page title={t('places')}>
         <State
@@ -71,8 +80,10 @@ export default function PlaceDetail() {
             b.place_id === place.id &&
             Date.parse(b.valid_until) > now.getTime(),
         )?.features;
-  const currentPhoto = photos[Math.min(selected, photos.length - 1)],
-    point = coordinates(place);
+  const activeIndex = Math.min(selected, photos.length - 1);
+  const currentPhoto = photos[activeIndex],
+    point = coordinates(place) ?? CURATED_MAP_POINTS.find(p=>p.id===place.slug);
+  const target = point ? { ...place, latitude: point.lat, longitude: point.lng } : place;
   const nearby = point
     ? (places.data ?? [])
         .filter((p) => p.id !== place.id && coordinates(p))
@@ -124,6 +135,9 @@ export default function PlaceDetail() {
       {sharing.message && <Notice>{t(sharing.message)}</Notice>}
       <div className="gallery-main">
         <Photo
+          key={currentPhoto?.storage_path ?? place.slug}
+          slug={place.slug}
+          eager
           path={currentPhoto?.storage_path}
           alt={currentPhoto?.alt_text ?? content.name}
         />
@@ -137,12 +151,12 @@ export default function PlaceDetail() {
           {photos.map((photo, index) => (
             <button
               key={photo.storage_path}
-              className={`h-20 w-28 shrink-0 overflow-hidden rounded-xl border-2 ${index === selected ? 'border-clay' : 'border-transparent'}`}
+              className={`h-20 w-28 shrink-0 overflow-hidden rounded-xl border-2 ${index === activeIndex ? 'border-clay' : 'border-transparent'}`}
               aria-label={photo.alt_text}
-              aria-pressed={index === selected}
+              aria-pressed={index === activeIndex}
               onClick={() => setSelected(index)}
             >
-              <Photo path={photo.storage_path} alt={photo.alt_text} />
+              <Photo slug={place.slug} credit={false} path={photo.storage_path} alt={photo.alt_text} />
             </button>
           ))}
         </div>
@@ -214,10 +228,10 @@ export default function PlaceDetail() {
             {place.address ?? t('notInformed')}
           </p>
           <div className="flex flex-col gap-3">
-            <ExternalLink href={directions(place)}>
+            <ExternalLink href={directions(target)}>
               {t('directions')} · Google Maps
             </ExternalLink>
-            <ExternalLink href={directions(place, 'waze')}>Waze</ExternalLink>
+            <ExternalLink href={directions(target, 'waze')}>Waze</ExternalLink>
             <ExternalLink
               href={
                 place.whatsapp && phoneNumber(place.whatsapp)

@@ -9,6 +9,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (!id.includes('node_modules')) return;
+          if (id.includes('/maplibre-gl/')) return 'terrain-engine';
           if (id.includes('leaflet')) return 'map-vendor';
           if (id.includes('@supabase')) return 'supabase-vendor';
           return 'vendor';
@@ -20,7 +21,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'heritage.svg'],
+      includeAssets: ['favicon.svg', 'heritage.svg', 'fotos/*.jpg', 'geo/*.webp', 'geo/*.geojson'],
       // No runtime tile cache or mass downloads from OpenStreetMap.
       manifest: {
         name: 'Descubra SJDR',

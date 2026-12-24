@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MapPin, Search } from 'lucide-react';
 import { useBenefits, useCategories, usePlaces } from '../data/queries';
@@ -164,6 +164,9 @@ export default function Places({ map = false }: { map?: boolean }) {
       )}
       {location.state === 'error' && <Notice>{t('locationError')}</Notice>}
       <p className="mb-5 text-sm text-colonial/80">{t('gpsPrivacy')}</p>
+      {(places.isError || places.isPaused || places.data?.length === 0) && (
+        <Link className="text-link mb-6" to={'/explorar' + (search ? '?q='+encodeURIComponent(search) : '')}>Consultar o guia editorial</Link>
+      )}
       <State
         resource="places"
         pending={map ? false : places.isPending}

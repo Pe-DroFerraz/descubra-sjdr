@@ -33,7 +33,7 @@ export function JourneyDetail(){
    const defaults=route?.stops.map((_,i)=>i)??[];
    if(!route) return defaults;
    try{
-     const raw=localStorage.getItem('sjdr-curated-route');
+     const raw=localStorage.getItem('sjdr-curated-route:'+route.slug)??localStorage.getItem('sjdr-curated-route');
      if(!raw)return defaults;
      const savedRoute:unknown=JSON.parse(raw);
      if(typeof savedRoute!=='object'||savedRoute===null)return defaults;
@@ -50,7 +50,7 @@ export function JourneyDetail(){
  const time=route.stops.reduce((sum,stop,i)=>sum+(selected.includes(i)?stop.duration:0),0);
  function toggle(i:number){setSelected(x=>x.includes(i)?x.filter(n=>n!==i):[...x,i].sort((a,b)=>a-b));setSaved(false);}
  function save(){
-   try{localStorage.setItem('sjdr-curated-route',JSON.stringify({slug:route!.slug,selected,updatedAt:new Date().toISOString()}));setSaved(true);setMessage('Roteiro salvo neste navegador.');}
+   try{localStorage.setItem('sjdr-curated-route:'+route!.slug,JSON.stringify({slug:route!.slug,selected,updatedAt:new Date().toISOString()}));setSaved(true);setMessage('Roteiro salvo neste navegador.');}
    catch{setMessage('Seu navegador bloqueou o salvamento. Use a opção Copiar roteiro.');}
  }
  async function copy(){
@@ -81,9 +81,9 @@ export function Planner(){
  const [interest,setInterest]=useState('cultura');
  const [result,setResult]=useState(false);
  const recommendation=useMemo(()=>{
-  if(interest==='trilhos'||period==='dia')return journeys[2];
+  if(interest==='trilhos')return journeys[2];
   if(interest==='igrejas')return journeys[1];
-  return journeys[0];
+  return period==='dia'?journeys[2]:journeys[0];
  },[interest,period]);
  return <>
  <div className="editorial-page-hero editorial-page-hero-dark"><p className="destination-kicker">PLANEJADOR DE VIAGEM</p><h1>Uma viagem<br/><em>com a sua cara.</em></h1><p>Escolha seu tempo e o que mais interessa. Receba um percurso editorial que você pode adaptar, salvar e compartilhar.</p></div>

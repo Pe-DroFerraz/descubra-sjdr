@@ -5,7 +5,8 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight, Compass, MapPinned, Search, S
 import { usePlaces } from '../data/queries';
 import { journeys, topics, visitorGuide } from '../data/editorial';
 import { EditorialImage } from '../components/tourism/editorial-image';
-import { HeritagePhoto } from '../components/tourism/heritage-photo';
+import { Photo } from '../components/tourism/common';
+import { cover } from '../data/guide';
 import { DestinationMap } from '../components/tourism/destination-map';
 export default function Home() {
   const {t}=useTranslation();
@@ -34,7 +35,7 @@ export default function Home() {
         </form>
         <div className="destination-hero-foot"><span>01 — 04</span><span>Herança, cultura e novos caminhos</span><a href="#conheca" aria-label="Descer para experiências"><ArrowDownRight size={24}/></a></div>
       </div>
-      <a className="destination-hero-photo-credit" href="https://commons.wikimedia.org/wiki/File:Igreja_de_S%C3%A3o_Francisco_de_Assis%2C_S%C3%A3o_Jo%C3%A3o_del-Rei%2C_MG_-_2023-11-08_-_DSC05317.jpg" target="_blank" rel="noopener noreferrer">Fotografia: Wikimedia Commons · ver licença</a>
+      <a className="destination-hero-photo-credit" href="https://commons.wikimedia.org/wiki/File:Igreja_de_S%C3%A3o_Francisco_de_Assis%2C_S%C3%A3o_Jo%C3%A3o_del-Rei%2C_MG_-_2023-11-08_-_DSC05317.jpg" target="_blank" rel="noopener noreferrer">Paulo SP · Wikimedia Commons · CC BY-SA 4.0</a>
     </section>
 
     <div className="destination-intro-strip">
@@ -116,7 +117,7 @@ export default function Home() {
           {id:'heritage2',slug:'museu-regional-sao-joao-del-rei',name:'Museu Regional'},
           {id:'heritage3',slug:'catedral-nossa-senhora-do-pilar',name:'Catedral Basílica do Pilar'},
         ]).map((place,i)=><article className="destination-place" key={place.id}>
-          <div className="destination-place-photo"><HeritagePhoto slug={place.slug} alt={place.name}/></div>
+          <div className="destination-place-photo"><Photo slug={place.slug} path={'place_photos' in place ? cover(place)?.storage_path : undefined} alt={place.name}/></div>
           <span>{String(i+1).padStart(2,'0')} / SÃO JOÃO DEL-REI</span>
           <h3>{place.name}</h3>
           <Link to={'/lugares/'+place.slug}>Conhecer <ArrowUpRight size={16}/></Link>

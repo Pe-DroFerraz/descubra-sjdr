@@ -5,6 +5,7 @@ const retry = (count: number, error: Error) =>
 export function usePlaces() {
   return useQuery({
     queryKey: ['public', 'places'],
+    networkMode: 'always',
     queryFn: ({ signal }) => catalog.places(signal),
     staleTime: 60_000,
     retry,

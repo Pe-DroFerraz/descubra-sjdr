@@ -3,12 +3,12 @@
 export type PhotoKey = 'francisco'|'carmo'|'pilar'|'trem'|'serra'|'museum'|'station';
 export const imageSources: Record<PhotoKey,{file:string;alt:string;credit:string}> = {
   museum:{file:'Museu Regional de São João Del-Rei.jpg',alt:'Museu Regional de São João del-Rei',credit:'Tissiana de A. de Souza · Wikimedia Commons (CC BY-SA 4.0)'},
-  station:{file:'PedroVilela Museu Ferroviário São João Del Rei MG (40824512992).jpg',alt:'Museu Ferroviário de São João del-Rei',credit:'Pedro Vilela / MTur · Wikimedia Commons'},
+  station:{file:'PedroVilela Museu Ferroviário São João Del Rei MG (40824512992).jpg',alt:'Museu Ferroviário de São João del-Rei',credit:'Pedro Vilela / MTur Destinos · Wikimedia Commons (domínio público)'},
 
   francisco: {
     file:'Igreja de São Francisco de Assis, São João del-Rei, MG - 2023-11-08 - DSC05317.jpg',
     alt:'Igreja de São Francisco de Assis em São João del-Rei',
-    credit:'Fotografia de São Francisco de Assis · Wikimedia Commons',
+    credit:'Paulo SP / Wikimedia Commons (CC BY-SA 4.0)',
   },
   carmo: {
     file:'Igreja do Carmo - São João del-Rei.jpg',
@@ -18,19 +18,22 @@ export const imageSources: Record<PhotoKey,{file:string;alt:string;credit:string
   pilar: {
     file:'Catedral Basílica de Nossa Senhora do Pilar, São João del-Rei, MG - 2023-11-08 - DSC05258.jpg',
     alt:'Catedral Basílica de Nossa Senhora do Pilar em São João del-Rei',
-    credit:'Paulo SP · Wikimedia Commons',
+    credit:'Paulo SP / Wikimedia Commons (CC BY-SA 4.0)',
   },
   trem: {
     file:'Maria-Fumaca entre Sao Joao del Rey et Tiradentes (1).jpg',
     alt:'Trem turístico entre São João del-Rei e Tiradentes',
-    credit:'Pierre André Leclercq · Wikimedia Commons',
+    credit:'Pierre André Leclercq · Wikimedia Commons (CC BY-SA 4.0)',
   },
   serra: {
     file:'Serra de São José em TIRADENTES.jpg',
     alt:'Paisagem da Serra de São José na região de Tiradentes',
-    credit:'Paisagem da Serra de São José · Wikimedia Commons',
+    credit:'Rômer Castanheira · Wikimedia Commons (CC BY-SA 4.0)',
   },
 };
+export function localImage(key:PhotoKey) {
+  return '/fotos/'+key+'.jpg';
+}
 export function commonsImage(key:PhotoKey,width=1280) {
   return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(imageSources[key].file)+'?width='+width;
 }
