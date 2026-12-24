@@ -22,7 +22,7 @@ const interest = z.object({
 });
 type Interest = z.infer<typeof interest>;
 const fresh: Interest = {
-  contact_name: '', business_name: '', email: '', phone: '', message: '', plan_slug: '', website: '', consent: true
+  contact_name: '', business_name: '', email: '', phone: '', message: '', plan_slug: '', website: '', consent: false
 };
 export default function Partners() {
   const plans = useQuery({
@@ -48,8 +48,8 @@ export default function Partners() {
     setSending(true);
     setFeedback(null);
     try {
-      const { error } = await supabase.functions.invoke('partner-intake', { body: parsed.data });
-      if (error) throw error;
+      const { data, error } = await supabase.functions.invoke('partner-intake', { body: parsed.data });
+      if (error || data?.received !== true) throw new Error('Intake not confirmed');
       setFeedback('success');
       setFields(fresh);
     } catch { setFeedback('error'); }

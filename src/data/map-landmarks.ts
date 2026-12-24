@@ -27,4 +27,18 @@ export const CURATED_MAP_POINTS: PublicMapPoint[] = [
     href:'/lugares/museu-regional-sao-joao-del-rei',
     source:'https://visite.museus.gov.br/instituicoes/museu-regional-de-sao-joao-del-rei/',
   },
+  {
+    id:'museu-ferroviario-estacao-efom',
+    name:'Museu Ferroviário e Estação Ferroviária',lat:-21.133346,lng:-44.257452,
+    kind:'museum',description:'Avenida Hermílio Alves, 366 · Memória ferroviária',
+    href:'/lugares/museu-ferroviario-estacao-efom',
+    source:'https://www.openstreetmap.org/way/314843292',
+  },
+  {
+    id:'centro-cultural-ufsj-solar-baronesa',
+    name:'Solar da Baronesa',lat:-21.133788,lng:-44.260732,
+    kind:'museum',description:'Largo do Carmo · Centro Cultural da UFSJ',
+    href:'/lugares/centro-cultural-ufsj-solar-baronesa',
+    source:'https://www.openstreetmap.org/node/10981686246',
+  },
 ];

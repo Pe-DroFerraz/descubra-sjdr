@@ -15,6 +15,7 @@ import type { Place, Route } from '../../data/schema';
 import { openingState, translated } from '../../lib/tourism';
 import { useClock } from '../../hooks/clock';
 import { useTrip } from '../../trip-context';
+import { cover, guideEntry } from '../../data/guide';
 import { HeritagePhoto } from './heritage-photo';
 export function Page({
   title,
@@ -146,20 +147,29 @@ export function Photo({
   alt,
   className = '',
   bucket = 'place-photos',
+  slug,
+  credit = true,
+  eager = false,
 }: {
   path?: string | null;
   alt: string;
   className?: string;
   bucket?: 'place-photos' | 'event-images';
+  slug?: string;
+  credit?: boolean;
+  eager?: boolean;
 }) {
   const { t } = useTranslation();
   const url = mediaUrl(bucket, path);
   const [failedUrl, setFailedUrl] = useState<string>();
+  const entry = guideEntry(slug);
+  if ((!url || failedUrl === url) && entry)
+    return <HeritagePhoto slug={entry.slug} alt={entry.title} credit={credit} eager={eager}/>;
   return url && failedUrl !== url ? (
     <img
       src={url}
       alt={alt}
-      loading="lazy"
+      loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       className={`h-full w-full object-cover ${className}`}
       onError={() => setFailedUrl(url)}
@@ -216,9 +226,7 @@ export function PlaceCard({
 }) {
   const { t, i18n } = useTranslation();
   const content = translated(place, place.place_translations, i18n.language);
-  const photo = [...place.place_photos].sort(
-    (a, b) => a.position - b.position,
-  )[0];
+  const photo = cover(place);
   const state = openingState(place, useClock());
   return (
     <article className="place-card group">
@@ -228,7 +236,7 @@ export function PlaceCard({
           tabIndex={-1}
           aria-hidden="true"
         >
-          {photo?.storage_path ? <Photo path={photo.storage_path} alt={photo.alt_text ?? content.name} className="transition-transform duration-500 motion-safe:group-hover:scale-105" /> : <HeritagePhoto slug={place.slug} alt={content.name} />}
+          <Photo slug={place.slug} credit={false} path={photo?.storage_path} alt={photo?.alt_text || content.name} className="transition-transform duration-500 motion-safe:group-hover:scale-105" />
         </Link>
         <div className="absolute left-4 top-4 flex gap-2">
           {featured && (

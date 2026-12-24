@@ -1,5 +1,6 @@
+import { addStreets, osmCredit, osmTiles } from './streets';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Compass, ExternalLink, LocateFixed, MapPin, Navigation, Sparkles } from 'lucide-react';
 import { usePlaces, useEvents, useCategories } from '../../data/queries';
 import { CURATED_MAP_POINTS, type PublicMapKind, type PublicMapPoint } from '../../data/map-landmarks';
@@ -26,7 +27,8 @@ export function DestinationMap({compact=false}:{compact?:boolean}){
  const mapRef=useRef<L.Map|null>(null);
  const markersRef=useRef<Map<string,L.Marker>>(new Map());
  const [selected,setSelected]=useState<Filter>('all');
- const [focus,setFocus]=useState<string>('');
+ const [params] = useSearchParams();
+ const [focus,setFocus]=useState<string>(compact ? '' : params.get('local') ?? '');
  const [tileError,setTileError]=useState(false);
  const [mapError,setMapError]=useState(false);
  const places=usePlaces(),categories=useCategories(),events=useEvents();
@@ -35,7 +37,11 @@ export function DestinationMap({compact=false}:{compact?:boolean}){
    const byId=new Map<string,PublicMapPoint>(CURATED_MAP_POINTS.map(p=>[p.id,p]));
    for(const p of places.data??[]){
      const c=coordinates(p);
-     if(!c)continue;
+     if(!c){
+       const ref=byId.get(p.slug);
+       if(ref)byId.set(p.slug,{...ref,name:p.name,description:p.address??ref.description});
+       continue;
+     }
      const category=categories.data?.find(cat=>cat.id===p.category_id)?.slug??'';
      byId.set(p.slug,{
        id:p.slug,name:p.name,lat:c.lat,lng:c.lng,
@@ -48,7 +54,7 @@ export function DestinationMap({compact=false}:{compact?:boolean}){
       if(Date.parse(event.ends_at)<Date.now())continue;
       const place=places.data?.find(p=>p.id===event.place_id);
       if(!place)continue;
-      const pos=coordinates(place);
+      const pos=coordinates(place)??byId.get(place.slug);
       if(!pos)continue;
       byId.set('event-'+event.id,{
         id:'event-'+event.id,name:event.name,kind:'event',lat:pos.lat,lng:pos.lng,
@@ -71,10 +77,15 @@ export function DestinationMap({compact=false}:{compact?:boolean}){
        const map=lib.map(element.current,{scrollWheelZoom:false,zoomControl:false}).setView(bounds,14.5);
        mapInstance=map;mapRef.current=map;
        lib.control.zoom({position:'bottomright'}).addTo(map);
-       const layer=lib.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-         maxZoom:19,attribution:'© OpenStreetMap contributors',
+       addStreets(lib, map);
+       setTileError(false);
+       const layer=lib.tileLayer(osmTiles,{
+         maxZoom:19,attribution:osmCredit,
        }).addTo(map);
-       layer.on('tileerror',()=>{if(mounted)setTileError(true)});
+       let loaded = 0;
+       layer.on('loading',()=>{loaded=0});
+       layer.on('tileload',()=>{loaded++;if(mounted)setTileError(false)});
+       layer.on('load',()=>{if(mounted)setTileError(loaded===0)});
        const visibleCoords:L.LatLngExpression[]=[];
        for(const point of filtered){
          const icon=lib.divIcon({className:'destination-map-marker',
@@ -87,18 +98,23 @@ export function DestinationMap({compact=false}:{compact?:boolean}){
          category.textContent=point.kind==='event'?'Agenda cultural':point.kind==='church'?'Igrejas & patrimônio':point.kind==='museum'?'Museus & cultura':point.kind==='food'?'Onde comer':'Pontos da cidade';
          const title=document.createElement('strong'); title.textContent=point.name;
          const detail=document.createElement('p'); detail.textContent=point.description;
-         const link=document.createElement('a');link.href=point.href;link.textContent='Conhecer o lugar →';
+         const link=document.createElement('a');link.href=point.href;link.textContent=point.kind==='event'?'Ver evento →':'Conhecer o lugar →';
          node.append(category,title,detail,link);
          if(point.date){const date=document.createElement('span');date.textContent=point.date;node.append(date)}
          const marker=lib.marker([point.lat,point.lng],{title:point.name,keyboard:true,icon}).bindPopup(node,{maxWidth:280}).addTo(map);
          marker.on('click',()=>{if(mounted)setFocus(point.id)});
-         if(focus===point.id)marker.openPopup();
+
          pins.push(marker);
          markersRef.current.set(point.id,marker);
          visibleCoords.push([point.lat,point.lng]);
        }
        if(visibleCoords.length>1)map.fitBounds(lib.latLngBounds(visibleCoords),{padding:[40,40],maxZoom:15});
        else if(visibleCoords.length===1)map.setView(visibleCoords[0],15);
+       const chosen=markersRef.current.get(focus);
+       if(chosen){
+         map.setView(chosen.getLatLng(),16);
+         chosen.openPopup();
+       }
        if(location.position){
          lib.circleMarker([location.position.lat,location.position.lng],{
            radius:9,weight:3,color:'#fff',fillColor:'#247d70',fillOpacity:1,
@@ -109,7 +125,7 @@ export function DestinationMap({compact=false}:{compact?:boolean}){
          observer.observe(element.current);
        }
        // Deferred invalidate ensures tiles fit the card and mobile width.
-       requestAnimationFrame(()=>map.invalidateSize());
+       requestAnimationFrame(()=>{if(mounted)map.invalidateSize()});
        setMapError(false);
      }catch{if(mounted)setMapError(true)}
    }).catch(()=>{if(mounted)setMapError(true)});
@@ -135,7 +151,7 @@ export function DestinationMap({compact=false}:{compact?:boolean}){
     <div className="destination-map-view">
       <div ref={element} className="destination-map-canvas" role="region" aria-label="Mapa de São João del-Rei com pontos turísticos"/>
       {(tileError||mapError)&&<div role="status" className="destination-map-recovery">
-        A base cartográfica está indisponível neste momento. <a href={sourceUrl} target="_blank" rel="noopener noreferrer">Abrir no OpenStreetMap <ExternalLink size={14}/></a>
+        Mapa simplificado do centro. Os detalhes online não carregaram. <a href={sourceUrl} target="_blank" rel="noopener noreferrer">Abrir no OpenStreetMap <ExternalLink size={14}/></a>
       </div>}
       <div className="destination-map-maplabel"><MapPin size={15}/> Centro histórico · São João del-Rei</div>
     </div>
@@ -143,7 +159,7 @@ export function DestinationMap({compact=false}:{compact?:boolean}){
       <div className="destination-map-discovery-top"><p>EXPLORAR NO MAPA</p><h3>{selected==='event'?'Festas & eventos':selected==='all'?'A cidade na palma da mão.':'Encontre seu próximo lugar.'}</h3>
       <span>Selecione um local para aproximar o mapa. Os marcadores são referências geográficas, não garantia de funcionamento.</span></div>
       <div className="destination-map-pointlist">
-        {filtered.length?filtered.slice(0,compact?5:30).map(p=><button key={p.id} type="button" onClick={()=>choosePoint(p)} className={focus===p.id?'is-chosen':''}>
+        {filtered.length?filtered.slice(0,compact?5:undefined).map(p=><button key={p.id} type="button" onClick={()=>choosePoint(p)} className={focus===p.id?'is-chosen':''}>
           <span className={'destination-map-point-icon kind-'+p.kind}>{p.kind==='event'?<Sparkles size={17}/>:<MapPin size={17}/>}</span>
           <span><strong>{p.name}</strong><small>{p.date?p.date+' · ':''}{p.description}</small></span>
           <ArrowUpRight size={16}/>

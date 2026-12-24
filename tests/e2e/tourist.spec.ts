@@ -369,3 +369,30 @@ test('routes and events explain empty published catalogs without reporting a net
   ).toBeVisible();
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
+
+test('a busca inclui o catálogo publicado e uma foto quebrada recorre ao acervo do mesmo local',async ({page})=>{
+  const slug='museu-regional-sao-joao-del-rei';
+  await api(page,{places:[{...place,slug,name:'Acervo de teste especial',place_photos:[{storage_path:'falha.jpg',position:1,alt_text:'Imagem do acervo'}]}]});
+  await page.route('**/storage/v1/object/public/**',r=>r.fulfill({status:404}));
+  await page.goto('/explorar?q=acervo%20de%20teste');
+  await expect(page.locator('.editorial-explore-card')).toHaveCount(1);
+  await expect(page.locator('.editorial-explore-card img')).toHaveAttribute('src','/fotos/museum.jpg');
+  await page.getByRole('link',{name:/Conhecer lugar/}).click();
+  await expect(page.locator('.gallery-main img')).toHaveAttribute('src','/fotos/museum.jpg');
+  await expect(page.locator('.gallery-main a')).toHaveAttribute('href',/commons.wikimedia.org/);
+});
+
+test('a captação exige consentimento e confirmação do servidor',async ({page})=>{
+  await api(page);
+  await page.route('**/functions/v1/partner-intake',r=>r.fulfill({status:202,json:{received:true}}));
+  await page.goto('/anuncie');
+  const consent=page.getByRole('checkbox',{name:/Autorizo/});
+  await expect(consent).not.toBeChecked();
+  await page.getByLabel('Seu nome').fill('Teste Automático');
+  await page.getByLabel('Nome do negócio').fill('Empresa Fictícia');
+  await page.getByLabel('E-mail',{exact:true}).fill('contato@example.test');
+  await consent.check();
+  await page.getByRole('button',{name:'Enviar interesse'}).click();
+  await expect(page.getByText(/Solicitação recebida/)).toBeVisible();
+  await expect(consent).not.toBeChecked();
+});

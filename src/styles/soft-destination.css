@@ -167,3 +167,23 @@
 .map3d-shell .map3d-control{border-radius:999px;min-height:41px;padding:10px 17px}
 .map3d-shell .map3d-control:disabled{opacity:.55;cursor:wait}
 @media(max-width:620px){.map3d-stage>iframe{height:440px}.map3d-stage{min-height:440px}.map3d-stage .map3d-status{left:10px;right:10px;top:12px;padding:14px}}
+
+/* Both maps share one frame. Never cover an interactive map with an invisible canvas. */
+.map3d-flat-wrap{position:relative;z-index:1;isolation:isolate}
+.map3d-flat{height:clamp(440px,64svh,680px);width:100%;background:#dce5dc}
+.map3d-stage .map3d-overlay[aria-hidden="true"]{pointer-events:none}
+.map3d-status button{display:inline-flex;align-items:center;gap:6px;min-height:40px;text-decoration:underline}
+.map3d-status{pointer-events:auto}
+.map3d-credit a,.map3d-links a{text-decoration:underline;text-underline-offset:3px}
+.map3d-links{display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 20px;background:#fff;color:var(--forest);font-size:13px}
+.map3d-links a{display:inline-flex;align-items:center;min-height:36px}
+.map3d-pin:focus-visible{outline:3px solid #173b37;outline-offset:3px}
+.map3d-shell .maplibregl-popup-content a{display:inline-block;text-decoration:underline;margin:8px 0}
+.map3d-shell .maplibregl-popup-content{padding:16px 28px 14px 14px}
+.map3d-shell .maplibregl-popup-close-button{font-size:20px;width:30px;height:30px}
+.map3d-shell .leaflet-container,.destination-map-experience .leaflet-container,.tourist-map.leaflet-container{background:#dce5dc}
+@media(max-width:480px){.map3d-toolbar{padding:14px 12px;gap:12px}.map3d-control{padding:9px 12px;min-height:44px}.map3d-links{display:grid;gap:5px}}
+.visual-photo .photo-context{position:absolute;top:12px;left:12px;max-width:calc(100% - 24px);padding:6px 9px;border-radius:9px;background:#102e2ce6;color:white;font:500 12px/1.4 sans-serif}
+.gallery-main > .visual-photo{height:100%}
+.gallery-main > .visual-photo img{object-position:center 45%}
+.editorial-explore-photo > img,.destination-place-photo > img{width:100%;height:100%;object-fit:cover}
