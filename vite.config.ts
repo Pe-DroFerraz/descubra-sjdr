@@ -21,7 +21,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'heritage.svg', 'fotos/*.jpg', 'geo/*.webp', 'geo/*.geojson'],
+      includeAssets: ['favicon.svg', 'heritage.svg', 'fotos/*.jpg', 'fonts/*.woff2', 'geo/*.webp', 'geo/*.geojson'],
       // No runtime tile cache or mass downloads from OpenStreetMap.
       manifest: {
         name: 'Descubra SJDR',

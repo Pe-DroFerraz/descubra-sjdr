@@ -11,8 +11,8 @@ export type GuideEntry = {
 // These editorial texts have a separate lifecycle from the live catalog.
 // No operational data, opening times, sales or event dates are synthesized here.
 export const guide: GuideEntry[] = [
-  {slug:'igreja-sao-francisco-de-assis-sjdr',title:'Igreja de São Francisco de Assis',type:'Patrimônio religioso',description:'Observe a fachada e os jardins da Praça Frei Orlando. Celebrações e obras podem restringir a entrada no templo.',photo:'francisco',interest:'historia'},
-  {slug:'catedral-nossa-senhora-do-pilar',title:'Catedral Basílica do Pilar',type:'Arte e memória',description:'Na Rua Monsenhor Gustavo, a Catedral de Nossa Senhora do Pilar é uma das referências do patrimônio religioso da cidade.',photo:'pilar',interest:'historia'},
+  {slug:'igreja-sao-francisco-de-assis-sjdr',title:'Igreja de São Francisco de Assis',type:'Patrimônio religioso',description:'Observe a fachada e os jardins da Praça Frei Orlando. Celebrações e obras podem restringir a entrada no templo.',photo:'praca',interest:'historia'},
+  {slug:'catedral-nossa-senhora-do-pilar',title:'Catedral Basílica do Pilar',type:'Arte e memória',description:'Na Rua Monsenhor Gustavo, a Catedral de Nossa Senhora do Pilar é uma das referências do patrimônio religioso da cidade.',photo:'catedral',interest:'historia'},
   {slug:'museu-regional-sao-joao-del-rei',title:'Museu Regional',type:'Museus e acervos',description:'No antigo casarão do Comendador Mourão, mobiliário, objetos e arte sacra contam histórias do cotidiano mineiro.',photo:'museum',interest:'cultura'},
   {slug:'centro-cultural-ufsj-solar-baronesa',title:'Solar da Baronesa',type:'Cultura e arquitetura',description:'O Centro Cultural da UFSJ ocupa o Solar da Baronesa, nas imediações do Largo do Carmo. Consulte a programação da universidade antes da visita.',photo:'carmo',caption:'Entorno do Solar · Igreja do Carmo',interest:'cultura'},
   {slug:'museu-ferroviario-estacao-efom',title:'Museu Ferroviário',type:'Trilhos e experiências',description:'Conheça o complexo da antiga Estrada de Ferro Oeste de Minas. O passeio de Maria-Fumaça tem programação e bilhetes próprios.',photo:'station',interest:'experiencias'},
@@ -35,11 +35,14 @@ export function searchGuide(places: Place[], search: string, interest: string, c
       interest:curated?.interest ?? category?.slug ?? '',
     });
   }
-  const term=normalize(search);
+  // “Maria-Fumaça” and “maria fumaca” should find the same railway museum.
+  const searchable = (value: string) => normalize(value).replace(/[-‐‑–\s]+/g, ' ');
+  const term = searchable(search);
   return [...entries.values()].filter(item=>{
     const place=published.get(item.slug);
     const pin=CURATED_MAP_POINTS.find(p=>p.id===item.slug);
+    const curated = guideEntry(item.slug);
     return (interest==='todos'||interest===item.interest) &&
-      normalize([item.title,item.type,item.description,place?.address,pin?.description,guideEntry(item.slug)?.title].join(' ')).includes(term);
+      searchable([item.title,item.type,item.description,place?.address,pin?.description,curated?.title,curated?.description].join(' ')).includes(term);
   }).map(item=>({...item,place:published.get(item.slug)}));
 }

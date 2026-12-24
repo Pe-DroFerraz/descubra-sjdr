@@ -8,6 +8,10 @@ Os arquivos em `public/fotos` são as miniaturas JPEG de 1280 px do Wikimedia Co
 
 | Arquivo | Obra | Autoria e licença |
 | --- | --- | --- |
+| catedral.jpg | [Lateral da Catedral Basílica de Nossa Senhora do Pilar.jpg](https://commons.wikimedia.org/wiki/File:Lateral_da_Catedral_Bas%C3%ADlica_de_Nossa_Senhora_do_Pilar.jpg) | Nádia Muniz · CC BY-SA 4.0 |
+| ponte.jpg | [Centro Histórico de São João del-Rei.jpg](https://commons.wikimedia.org/wiki/File:Centro_Hist%C3%B3rico_de_S%C3%A3o_Jo%C3%A3o_del-Rei.jpg) | Thais Andressa · CC BY-SA 4.0 |
+| praca.jpg | [Igreja de São Francisco de Assis em São João Del Rei.jpg](https://commons.wikimedia.org/wiki/File:Igreja_de_S%C3%A3o_Francisco_de_Assis_em_S%C3%A3o_Jo%C3%A3o_Del_Rei.jpg) | Valdinei80 · CC BY-SA 4.0 |
+| rosario.jpg | [Centro Histórico São João del-Rei.jpg](https://commons.wikimedia.org/wiki/File:Centro_Hist%C3%B3rico_S%C3%A3o_Jo%C3%A3o_del-Rei.jpg) | Thais Andressa · CC BY-SA 4.0 |
 | francisco.jpg | [Igreja de São Francisco de Assis, São João del-Rei, MG - 2023-11-08 - DSC05317.jpg](https://commons.wikimedia.org/wiki/File:Igreja_de_S%C3%A3o_Francisco_de_Assis,_S%C3%A3o_Jo%C3%A3o_del-Rei,_MG_-_2023-11-08_-_DSC05317.jpg) | Paulo SP / Wikimedia · CC BY-SA 4.0 |
 | carmo.jpg | [Igreja do Carmo - São João del-Rei.jpg](https://commons.wikimedia.org/wiki/File:Igreja_do_Carmo_-_S%C3%A3o_Jo%C3%A3o_del-Rei.jpg) | Gabriel Carvalho Leal · CC BY-SA 4.0 |
 | pilar.jpg | [Catedral Basílica de Nossa Senhora do Pilar, São João del-Rei, MG - 2023-11-08 - DSC05258.jpg](https://commons.wikimedia.org/wiki/File:Catedral_Bas%C3%ADlica_de_Nossa_Senhora_do_Pilar,_S%C3%A3o_Jo%C3%A3o_del-Rei,_MG_-_2023-11-08_-_DSC05258.jpg) | Paulo SP / Wikimedia · CC BY-SA 4.0 |
@@ -17,6 +21,12 @@ Os arquivos em `public/fotos` são as miniaturas JPEG de 1280 px do Wikimedia Co
 | trem.jpg | [Maria-Fumaca entre Sao Joao del Rey et Tiradentes (1).jpg](https://commons.wikimedia.org/wiki/File:Maria-Fumaca_entre_Sao_Joao_del_Rey_et_Tiradentes_%281%29.jpg) | Pierre André Leclercq · CC BY-SA 4.0 |
 
 O Solar da Baronesa tem uma fotografia identificada do entorno, a Igreja do Carmo. A foto de uma fachada de Santa Luzia com nome semelhante foi descartada. Quando uma foto do Solar for publicada na galeria, ela terá prioridade. A sequência de recuperação de uma foto do catálogo é acervo do ponto correspondente, Commons e ilustração identificada. Locais sem correspondência mantêm a mensagem de foto indisponível.
+
+## Página inicial
+
+Os cartões-postais mostram o centro histórico, São Francisco de Assis, a Maria-Fumaça e o Museu Regional. Use as setas, o teclado ou o gesto horizontal para mudar de foto. As legendas abrem o mapa, a ficha ou o roteiro correspondente. As sugestões de busca combinam os pontos do guia e o catálogo publicado. As durações dos três passeios são estimativas editoriais.
+
+As fontes locais [Fraunces](../public/fonts/fraunces-LICENSE.txt) e [DM Sans](../public/fonts/dm-sans-LICENSE.txt), em formato WOFF2 para o alfabeto latino, vêm do Fontsource sob SIL Open Font License 1.1.
 
 ## Mapa
 

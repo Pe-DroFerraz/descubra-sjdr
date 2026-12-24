@@ -1,7 +1,27 @@
 // Curadoria editorial provisória: referências verificadas no Wikimedia Commons e no guia
 // do Museu Regional. Visitas e deslocamentos são sugestões; confirme horários na origem.
-export type PhotoKey = 'francisco'|'carmo'|'pilar'|'trem'|'serra'|'museum'|'station';
+export type PhotoKey = 'francisco'|'carmo'|'pilar'|'trem'|'serra'|'museum'|'station'|'rosario'|'praca'|'catedral'|'ponte';
 export const imageSources: Record<PhotoKey,{file:string;alt:string;credit:string}> = {
+  ponte: {
+    file:'Centro Histórico de São João del-Rei.jpg',
+    alt:'Ponte do Rosário e casario do centro histórico de São João del-Rei',
+    credit:'Thais Andressa · Wikimedia Commons (CC BY-SA 4.0)',
+  },
+  catedral: {
+    file:'Lateral da Catedral Basílica de Nossa Senhora do Pilar.jpg',
+    alt:'Fachada da Catedral Basílica de Nossa Senhora do Pilar em São João del-Rei',
+    credit:'Nádia Muniz · Wikimedia Commons (CC BY-SA 4.0)',
+  },
+  praca: {
+    file:'Igreja de São Francisco de Assis em São João Del Rei.jpg',
+    alt:'Igreja de São Francisco de Assis vista dos jardins da Praça Frei Orlando',
+    credit:'Valdinei80 · Wikimedia Commons (CC BY-SA 4.0)',
+  },
+  rosario: {
+    file:'Centro Histórico São João del-Rei.jpg',
+    alt:'Torres da Igreja de Nossa Senhora do Rosário entre os telhados do centro histórico',
+    credit:'Thais Andressa · Wikimedia Commons (CC BY-SA 4.0)',
+  },
   museum:{file:'Museu Regional de São João Del-Rei.jpg',alt:'Museu Regional de São João del-Rei',credit:'Tissiana de A. de Souza · Wikimedia Commons (CC BY-SA 4.0)'},
   station:{file:'PedroVilela Museu Ferroviário São João Del Rei MG (40824512992).jpg',alt:'Museu Ferroviário de São João del-Rei',credit:'Pedro Vilela / MTur Destinos · Wikimedia Commons (domínio público)'},
 
