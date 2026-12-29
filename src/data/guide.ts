@@ -5,7 +5,7 @@ import {normalize} from '../lib/tourism';
 
 export type GuideEntry = {
   slug:string; title:string; type:string; description:string; photo:PhotoKey; interest:string;
-  caption?:string;
+  caption?:string; officialWebsite?:string;
 };
 
 // These editorial texts have a separate lifecycle from the live catalog.
@@ -13,9 +13,9 @@ export type GuideEntry = {
 export const guide: GuideEntry[] = [
   {slug:'igreja-sao-francisco-de-assis-sjdr',title:'Igreja de São Francisco de Assis',type:'Patrimônio religioso',description:'Observe a fachada e os jardins da Praça Frei Orlando. Celebrações e obras podem restringir a entrada no templo.',photo:'praca',interest:'historia'},
   {slug:'catedral-nossa-senhora-do-pilar',title:'Catedral Basílica do Pilar',type:'Arte e memória',description:'Na Rua Monsenhor Gustavo, a Catedral de Nossa Senhora do Pilar é uma das referências do patrimônio religioso da cidade.',photo:'catedral',interest:'historia'},
-  {slug:'museu-regional-sao-joao-del-rei',title:'Museu Regional',type:'Museus e acervos',description:'No antigo casarão do Comendador Mourão, mobiliário, objetos e arte sacra contam histórias do cotidiano mineiro.',photo:'museum',interest:'cultura'},
-  {slug:'centro-cultural-ufsj-solar-baronesa',title:'Solar da Baronesa',type:'Cultura e arquitetura',description:'O Centro Cultural da UFSJ ocupa o Solar da Baronesa, nas imediações do Largo do Carmo. Consulte a programação da universidade antes da visita.',photo:'carmo',caption:'Entorno do Solar · Igreja do Carmo',interest:'cultura'},
-  {slug:'museu-ferroviario-estacao-efom',title:'Museu Ferroviário',type:'Trilhos e experiências',description:'Conheça o complexo da antiga Estrada de Ferro Oeste de Minas. O passeio de Maria-Fumaça tem programação e bilhetes próprios.',photo:'station',interest:'experiencias'},
+  {slug:'museu-regional-sao-joao-del-rei',title:'Museu Regional',type:'Museus e acervos',description:'No antigo casarão do Comendador Mourão, mobiliário, objetos e arte sacra contam histórias do cotidiano mineiro.',photo:'museum',interest:'cultura',officialWebsite:'https://museuregionaldesaojoaodelrei.museus.gov.br/'},
+  {slug:'centro-cultural-ufsj-solar-baronesa',title:'Solar da Baronesa',type:'Cultura e arquitetura',description:'O Centro Cultural da UFSJ ocupa o Solar da Baronesa, nas imediações do Largo do Carmo. Consulte a programação da universidade antes da visita.',photo:'carmo',caption:'Entorno do Solar · Igreja do Carmo',interest:'cultura',officialWebsite:'https://ufsj.edu.br/centrocultural/contato.php'},
+  {slug:'museu-ferroviario-estacao-efom',title:'Museu Ferroviário',type:'Trilhos e experiências',description:'Conheça o complexo da antiga Estrada de Ferro Oeste de Minas. O passeio de Maria-Fumaça é operado pela ABPF; consulte a programação e os bilhetes diretamente no canal oficial.',photo:'station',interest:'experiencias',officialWebsite:'https://efom.org.br/informacoes/'},
 ];
 export function guideEntry(slug?: string) {
   return guide.find(item=>item.slug===slug);

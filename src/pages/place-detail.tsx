@@ -241,7 +241,7 @@ function PlaceView({slug}:{slug?:string}) {
             >
               WhatsApp
             </ExternalLink>
-            <ExternalLink href={safeExternalUrl(place.website)}>
+            <ExternalLink href={safeExternalUrl(place.website) ?? safeExternalUrl(entry?.officialWebsite)}>
               {t('website')}
             </ExternalLink>
             <ExternalLink href={safeExternalUrl(place.instagram)}>

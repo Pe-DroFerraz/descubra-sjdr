@@ -67,7 +67,7 @@ export const topics = [
   {id:'cultura',name:'Cultura & tradições',eyebrow:'03 / SENTIR',copy:'Sinos, arte sacra, museus, manifestações e calendário cultural.',image:'carmo',count:'Cultura'},
   {id:'experiencias',name:'Passeios únicos',eyebrow:'04 / VIVER',copy:'Trem turístico, encontros com a história e lugares para guardar.',image:'trem',count:'Experiências'},
 ] as const satisfies ReadonlyArray<{id:string;name:string;eyebrow:string;copy:string;image:PhotoKey;count:string}>;
-export type Stop = {name:string;note:string;duration:number;placeSlug?:string;location:string};
+export type Stop = {name:string;note:string;duration:number;placeSlug?:string;location:string;officialWebsite?:string};
 export type Journey = {slug:string;title:string;short:string;intro:string;image:PhotoKey;label:string;difficulty:string;duration:string;min:number;tags:string[];stops:Stop[]};
 export const journeys: Journey[] = [
   {
@@ -78,9 +78,9 @@ export const journeys: Journey[] = [
     image:'francisco',label:'Para começar',difficulty:'Caminhada urbana',duration:'Meio dia',min:210,tags:['patrimônio','cultura','primeira visita'],
     stops:[
       {name:'Igreja de São Francisco de Assis',note:'Observe o conjunto arquitetônico e os jardins. A visita interna depende das condições atuais do templo.',duration:35,placeSlug:'igreja-sao-francisco-de-assis-sjdr',location:'Praça Frei Orlando'},
-      {name:'Museu Regional',note:'Conheça o casarão histórico e o acervo. Verifique o horário atualizado no site oficial.',duration:65,placeSlug:'museu-regional-sao-joao-del-rei',location:'Rua Marechal Deodoro, 12'},
+      {name:'Museu Regional',note:'Conheça o casarão histórico e o acervo. Verifique o horário atualizado no site oficial.',duration:65,placeSlug:'museu-regional-sao-joao-del-rei',location:'Rua Marechal Deodoro, 12',officialWebsite:'https://museuregionaldesaojoaodelrei.museus.gov.br/'},
       {name:'Catedral Basílica do Pilar',note:'Contemple a arquitetura e confira as restrições de acesso antes da viagem.',duration:35,placeSlug:'catedral-nossa-senhora-do-pilar',location:'Rua Monsenhor Gustavo, 61'},
-      {name:'Largo do Carmo e Solar da Baronesa',note:'Termine com a paisagem urbana do Largo do Carmo e o entorno cultural da UFSJ.',duration:45,placeSlug:'centro-cultural-ufsj-solar-baronesa',location:'Largo do Carmo'},
+      {name:'Largo do Carmo e Solar da Baronesa',note:'Termine com a paisagem urbana do Largo do Carmo e o entorno cultural da UFSJ.',duration:45,placeSlug:'centro-cultural-ufsj-solar-baronesa',location:'Largo do Carmo',officialWebsite:'https://ufsj.edu.br/centrocultural/contato.php'},
     ],
   },
   {
@@ -103,9 +103,9 @@ export const journeys: Journey[] = [
     intro:'Um dia para conhecer a relação entre o patrimônio ferroviário e a memória urbana. Passeios de trem dependem da programação do operador e não estão incluídos automaticamente.',
     image:'trem',label:'Experiência regional',difficulty:'Urbano, com deslocamentos',duration:'Um dia',min:300,tags:['trem','museus','família'],
     stops:[
-      {name:'Museu Ferroviário',note:'Comece pelo complexo ferroviário e pela história da Estrada de Ferro Oeste de Minas.',duration:65,placeSlug:'museu-ferroviario-estacao-efom',location:'Av. Hermílio Alves, 366'},
-      {name:'Passeio de Maria-Fumaça (opcional)',note:'Consulte programação, preços e disponibilidade no operador oficial antes de incluir no dia.',duration:90,location:'Estação ferroviária'},
-      {name:'Museu Regional',note:'Retome a história da cidade por meio do acervo e da arquitetura.',duration:75,placeSlug:'museu-regional-sao-joao-del-rei',location:'Rua Marechal Deodoro, 12'},
+      {name:'Museu Ferroviário',note:'Comece pelo complexo ferroviário e pela história da Estrada de Ferro Oeste de Minas.',duration:65,placeSlug:'museu-ferroviario-estacao-efom',location:'Av. Hermílio Alves, 366',officialWebsite:'https://efom.org.br/'},
+      {name:'Passeio de Maria-Fumaça (opcional)',note:'Consulte programação, preços e disponibilidade com a ABPF, atual operadora, antes de incluir no dia.',duration:90,location:'Estação ferroviária',officialWebsite:'https://efom.org.br/informacoes/'},
+      {name:'Museu Regional',note:'Retome a história da cidade por meio do acervo e da arquitetura.',duration:75,placeSlug:'museu-regional-sao-joao-del-rei',location:'Rua Marechal Deodoro, 12',officialWebsite:'https://museuregionaldesaojoaodelrei.museus.gov.br/'},
       {name:'Caminhada pelo centro',note:'Reserve tempo livre para visitar fachadas históricas e o comércio do centro.',duration:45,location:'Centro histórico'},
     ],
   },

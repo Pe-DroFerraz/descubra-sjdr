@@ -40,3 +40,10 @@ npm run test:cloud # somente com configuração pública autorizada do projeto
 ```
 
 Os testes E2E padrão usam respostas simuladas e a suíte de banco usa um PostgreSQL descartável. O smoke Cloud é somente leitura. Não aplicar o bootstrap de testes em produção.
+
+## Fontes atualizadas do guia
+
+- Conferidos os endereços da Catedral, São Francisco, Museu Regional, Solar da Baronesa e estação nos canais institucionais. O [guia do Ibram](https://museuregionaldesaojoaodelrei.museus.gov.br/guia-de-turismo/) informa atualização em julho/2025 e havia registrado reformas nas igrejas; não se afirma que ainda estão fechadas nem que já reabriram. O [Visite Museus](https://visite.museus.gov.br/instituicoes/museu-regional-de-sao-joao-del-rei/) e o guia apresentam horários distintos para o Museu Regional; a interface continua pedindo confirmação, sem publicar horário contraditório.
+- [Centro Cultural UFSJ](https://ufsj.edu.br/centrocultural/contato.php): endereço institucional confirmado. Link incluído como referência editorial caso o catálogo ainda não tenha website.
+- A [VLI anunciou a transição da operação](https://www.vli-logistica.com.br/novo-operador-recebe-autorizacao-para-transporte-de-passageiros-e-vli-conclui-sua-gestao-no-complexo-ferroviario-de-sao-joao-del-rei-e-tiradentes/) para a ABPF; o [site atual EFOM/ABPF](https://efom.org.br/informacoes/) confirma o operador e fornece bilhetes/horários. O roteiro e a ficha ferroviária passam a encaminhar o visitante ao canal oficial, sem fixar tarifas ou programação sujeitas a alteração.
+- Nenhum registro real foi alterado, nenhuma reserva/compra ou comunicação externa foi feita. Essas referências podem ser incorporadas aos registros no painel quando o administrador real aprovar.

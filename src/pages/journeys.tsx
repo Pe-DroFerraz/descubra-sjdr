@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Check, Clock3, Compass, Copy, Footprints, MapPin, ShieldCheck } from 'lucide-react';
 import { EditorialImage } from '../components/tourism/editorial-image';
 import { journeys, visitorGuide, type Journey } from '../data/editorial';
+import { safeExternalUrl } from '../lib/tourism';
 
 function JourneyCard({route}: {route:Journey}) {
  return <article className="journey-editorial-card">
@@ -22,7 +23,7 @@ const routeText=(route:Journey,selected:number[])=>[
  'Descubra SJDR — '+route.title,
  route.short,
  'Paradas sugeridas (tempo de visita, sem deslocamento):',
- ...route.stops.filter((_,i)=>selected.includes(i)).map((s,i)=>(i+1)+'. '+s.name+' ('+s.duration+' min) — '+s.location+'. '+s.note),
+ ...route.stops.filter((_,i)=>selected.includes(i)).map((s,i)=>(i+1)+'. '+s.name+' ('+s.duration+' min) — '+s.location+'. '+s.note+(s.officialWebsite?' — Fonte: '+s.officialWebsite:'')),
  'Fonte: '+visitorGuide,
  'Roteiro: '+window.location.href
 ].join('\n');
@@ -64,7 +65,7 @@ export function JourneyDetail(){
   <div className="editorial-journey-meta"><span><Clock3 size={17}/> {time} min de visita (estimativa)</span><span><Footprints size={17}/> {route.difficulty}</span></div>
   <div className="editorial-stops">{route.stops.map((stop,i)=><article key={stop.name} className={selected.includes(i)?'':'muted'}>
     <label className="editorial-stop-check"><input type="checkbox" checked={selected.includes(i)} onChange={()=>toggle(i)} aria-label={'Incluir '+stop.name}/><span>{String(i+1).padStart(2,'0')}</span></label>
-    <div><p>{stop.duration} MIN · {stop.location}</p><h3>{stop.name}</h3><span>{stop.note}</span><div className="editorial-stop-links">{stop.placeSlug&&<Link to={'/lugares/'+stop.placeSlug}>Detalhes <ArrowUpRight size={15}/></Link>}<a target="_blank" rel="noopener noreferrer" href={'https://www.openstreetmap.org/search?query='+encodeURIComponent(stop.name+', São João del-Rei, MG')}>Ver no mapa <MapPin size={15}/></a></div></div>
+    <div><p>{stop.duration} MIN · {stop.location}</p><h3>{stop.name}</h3><span>{stop.note}</span><div className="editorial-stop-links">{stop.placeSlug&&<Link to={'/lugares/'+stop.placeSlug}>Detalhes <ArrowUpRight size={15}/></Link>}{safeExternalUrl(stop.officialWebsite)&&<a href={safeExternalUrl(stop.officialWebsite)} target="_blank" rel="noopener noreferrer">Site oficial <ArrowUpRight size={15}/></a>}<a target="_blank" rel="noopener noreferrer" href={'https://www.openstreetmap.org/search?query='+encodeURIComponent(stop.name+', São João del-Rei, MG')}>Ver no mapa <MapPin size={15}/></a></div></div>
    </article>)}</div>
  </div>
  <aside className="editorial-journey-aside"><div className="editorial-planner-sticky"><p className="destination-kicker">MONTE DO SEU JEITO</p><h3>Seu roteiro, suas escolhas.</h3><p>Marque as paradas que deseja conhecer. O tempo abaixo soma apenas as visitas, sem deslocamentos e filas.</p><strong>{selected.length} paradas</strong><div className="editorial-time-number">{Math.floor(time/60)}<small>h</small> {String(time%60).padStart(2,'0')}<small>min</small></div>

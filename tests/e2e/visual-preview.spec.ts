@@ -199,3 +199,13 @@ test('mapa compacto carrega ao chegar à seção e mantém os atalhos disponíve
   await expect(page.locator('.destination-map-canvas .leaflet-marker-icon')).toHaveCount(2);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('guia ferroviário e roteiro incluem os canais oficiais da ABPF sem depender do catálogo', async ({ page }) => {
+  await page.route('http://127.0.0.1:54399/**', r => r.abort());
+  await page.goto('/roteiros/guias/trilhos-memorias-e-cidade');
+  const optional = page.locator('.editorial-stops article').filter({hasText:'Passeio de Maria-Fumaça (opcional)'});
+  await expect(optional.getByRole('link',{name:'Site oficial'})).toHaveAttribute('href','https://efom.org.br/informacoes/');
+  await expect(optional.getByRole('link',{name:'Site oficial'})).toHaveAttribute('rel','noopener noreferrer');
+  await page.goto('/lugares/museu-ferroviario-estacao-efom');
+  await expect(page.getByRole('link',{name:'Site oficial'})).toHaveAttribute('href','https://efom.org.br/informacoes/');
+});

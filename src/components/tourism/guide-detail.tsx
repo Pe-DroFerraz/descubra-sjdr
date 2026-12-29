@@ -3,10 +3,12 @@ import { ArrowLeft, MapPin } from 'lucide-react';
 import { type GuideEntry } from '../../data/guide';
 import { CURATED_MAP_POINTS } from '../../data/map-landmarks';
 import { visitorGuide } from '../../data/editorial';
+import { safeExternalUrl } from '../../lib/tourism';
 import { HeritagePhoto } from './heritage-photo';
 
 export function GuideDetail({entry,retry}:{entry:GuideEntry;retry?:()=>void}) {
   const pin=CURATED_MAP_POINTS.find(p=>p.id===entry.slug);
+  const officialWebsite=safeExternalUrl(entry.officialWebsite);
   return <article className="page-shell py-10">
     <Link className="text-link" to="/explorar"><ArrowLeft size={16}/> Voltar ao guia</Link>
     <header className="detail-heading"><div>
@@ -25,6 +27,7 @@ export function GuideDetail({entry,retry}:{entry:GuideEntry;retry?:()=>void}) {
         {pin && <a className="text-link" href={'https://www.google.com/maps/dir/?api=1&destination='+pin.lat+','+pin.lng}
           target="_blank" rel="noreferrer">Como chegar</a>}
         <Link className="text-link" to={'/mapa?local='+encodeURIComponent(entry.slug)}>Ver no mapa</Link>
+        {officialWebsite && <a className="text-link" href={officialWebsite} target="_blank" rel="noopener noreferrer">Site oficial</a>}
         <a className="text-link" href={visitorGuide} target="_blank" rel="noreferrer">Guia do Museu Regional</a>
       </div>
     </div>
