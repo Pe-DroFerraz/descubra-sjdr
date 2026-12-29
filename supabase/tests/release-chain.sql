@@ -1,0 +1,30 @@
+-- Full later migration chain; checks operate on an isolated local clone only.
+begin;
+create function pg_temp.assert_true(ok boolean,message text) returns void language plpgsql as $$
+begin if ok is distinct from true then raise exception 'ASSERTION FAILED: %',message; end if; end $$;
+select pg_temp.assert_true((select count(*)=5 from public.places where status='published' and not is_demo),'five official places from release migrations');
+select pg_temp.assert_true((select count(*)=3 from public.plans where published),'three commercial plans');
+select pg_temp.assert_true(not has_function_privilege('anon','public.submit_partner_interest(text,text,text,text,text,text,boolean)','execute'),'anon cannot call intake RPC');
+select pg_temp.assert_true(not has_function_privilege('authenticated','public.submit_partner_interest(text,text,text,text,text,text,boolean)','execute'),'authenticated cannot call intake RPC directly');
+select pg_temp.assert_true(has_function_privilege('service_role','public.submit_partner_interest(text,text,text,text,text,text,boolean)','execute'),'service role can call intake RPC');
+insert into auth.users(id,email) values ('69000000-0000-4000-8000-000000000001','admin-only@example.invalid');
+insert into public.user_roles(user_id,role) values ('69000000-0000-4000-8000-000000000001','admin');
+select set_config('request.jwt.claim.sub','69000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"aal":"aal1"}',true);
+set local role authenticated;
+select pg_temp.assert_true(public.admin_membership(),'self membership before MFA');
+select pg_temp.assert_true(not public.has_role('admin'),'AAL1 cannot administer');
+reset role;
+select set_config('request.jwt.claims','{"aal":"aal2"}',true);
+set local role authenticated;
+select pg_temp.assert_true(public.has_role('admin'),'AAL2 grants admin role');
+reset role;
+set local role service_role;
+select pg_temp.assert_true(public.submit_partner_interest('Pessoa','Empresa','invalid','','','',true)='invalid_request','invalid SQL payload rejected');
+select pg_temp.assert_true(public.submit_partner_interest('Pessoa','Empresa','fixture@example.invalid','','','',false)='invalid_request','non-consent SQL payload rejected');
+select pg_temp.assert_true(public.submit_partner_interest('Pessoa','Empresa',' Fixture@EXAMPLE.INVALID ','','','basico',true)='received','first intake');
+select pg_temp.assert_true(public.submit_partner_interest('Pessoa','Empresa','fixture@example.invalid','','','',true)='received','second intake');
+select pg_temp.assert_true(public.submit_partner_interest('Pessoa','Empresa','FIXTURE@example.invalid','','','',true)='rate_limited','third normalized intake limited');
+select pg_temp.assert_true((select count(*)=2 from public.leads where contact='fixture@example.invalid' and consent_at is not null and stage='prospect'),'only two normalized consent leads');
+reset role;
+rollback;

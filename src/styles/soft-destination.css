@@ -1,0 +1,112 @@
+/* Redesign sensorial: Visit-Orlando-style clarity with a São João del-Rei identity.
+   Applied to the tourist experience; administrative dashboard stays untouched. */
+:root{--sj-radius:26px;--sj-radius-large:38px;--sj-soft:#f7f6f1;--sj-muted:#e7eee7;--sj-text:#26483f}
+.icon-button{border-radius:50%!important;border-color:#dae2dc!important}
+.visual-photo,.visual-photo img{border-radius:inherit}
+.visual-photo img{transform:scale(1.001)}
+.destination-button-primary,.destination-button-dark,.editorial-secondary-button{border-radius:999px;min-height:53px;padding:13px 25px;font-size:13px;font-weight:750}
+.destination-kicker{color:#7f4936;letter-spacing:.14em}
+.destination-source-note{color:#42584d}
+.editorial-explore-card,.journey-editorial-card{border-radius:30px;overflow:hidden}
+.editorial-explore-photo,.journey-editorial-photo{border-radius:28px 28px 72px 28px;overflow:hidden}
+.editorial-nature-promo,.editorial-explore-more,.editorial-route-advice{border-radius:32px;overflow:hidden}
+.editorial-chips button{border-radius:999px;padding:12px 19px}
+.editorial-filter-search{border-radius:99px;padding:14px 19px}
+.editorial-page-hero{border-radius:0 0 50px 50px}
+.editorial-route-list{gap:28px}
+.editorial-option-grid button,.editorial-journey-aside .editorial-planner-sticky{border-radius:24px}
+.editorial-planner-preview,.editorial-planner-cover{border-radius:30px 30px 15px 15px;overflow:hidden}
+/* Map is a first-class tourism tool, not a decorative card. */
+.destination-map-experience{background:white;padding:18px;border-radius:35px;box-shadow:0 16px 55px #173b370c;color:#173b37}
+.destination-map-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:6px 4px 16px}
+.destination-map-filters{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin}
+.destination-map-filters button{flex-shrink:0;padding:12px 17px;font-size:12px;font-weight:750;border-radius:999px;border:1px solid #dce6dd;background:#f9faf7;white-space:nowrap;transition:background .18s}
+.destination-map-filters button.is-active{background:var(--forest);color:white;border-color:var(--forest)}
+.destination-map-geolocate{display:flex;align-items:center;gap:8px;padding:12px 16px;white-space:nowrap;border-radius:999px;color:var(--forest);background:#eef4ed;font-size:12px;font-weight:750}
+.destination-map-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.77fr);gap:18px;min-width:0}
+.destination-map-view{position:relative;min-height:510px;overflow:hidden;border-radius:25px;background:#dbe7dd;isolation:isolate}
+.destination-map-canvas{height:100%;width:100%;min-height:510px;z-index:1;position:relative}
+.destination-map-marker{border:0;background:transparent}
+.pin-dot{display:block;width:33px;height:33px;background:#174e3b;border:3px solid white;border-radius:50% 50% 50% 7px;transform:rotate(-45deg);box-shadow:0 3px 10px #12392a6b}
+.pin-church{background:#214f49}.pin-museum{background:#af7850}.pin-food{background:#9c583c}.pin-event{background:#ad603d}.pin-place{background:#4f8268}
+.map-pin-popup{display:flex;flex-direction:column;gap:7px;min-width:175px;font-family:Inter,sans-serif}
+.map-pin-popup span{font-size:10px;color:#785341;font-weight:750;letter-spacing:.05em;text-transform:uppercase}
+.map-pin-popup strong{font:normal 20px Georgia,serif;color:#173b37}.map-pin-popup p{font-size:12px;color:#526559}
+.map-pin-popup a{font-weight:750;color:#174e3b;text-decoration:underline;font-size:12px}
+.destination-map-maplabel{position:absolute;left:15px;top:14px;z-index:500;background:white;box-shadow:0 2px 10px #173b3717;border-radius:99px;padding:10px 14px;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700}
+.destination-map-recovery{z-index:900;position:absolute;bottom:18px;left:16px;right:16px;padding:16px 18px;background:#fff9f2;border:1px solid #9b6b50;border-radius:16px;font-size:13px}
+.destination-map-recovery a{display:inline-flex;align-items:center;gap:6px;text-decoration:underline;font-weight:750}
+.destination-map-discovery{min-width:0;background:#f7f8f4;border-radius:24px;display:flex;flex-direction:column;overflow:hidden}
+.destination-map-discovery-top{padding:23px 23px 13px}
+.destination-map-discovery-top>p{color:#87573e;font-size:10px;letter-spacing:.17em;font-weight:750}
+.destination-map-discovery-top h3{font:normal 30px/1.08 Georgia,serif;letter-spacing:-.035em;margin:11px 0}
+.destination-map-discovery-top>span{font-size:12px;color:#52695c;line-height:1.65}
+.destination-map-pointlist{min-height:200px;max-height:320px;overflow-y:auto;scrollbar-width:thin;flex:1;padding:5px 12px}
+.destination-map-pointlist button{display:flex;align-items:center;text-align:left;gap:10px;border-bottom:1px solid #dce4dc;width:100%;min-height:76px;padding:11px 8px;border-radius:12px}
+.destination-map-pointlist button:hover,.destination-map-pointlist button.is-chosen{background:#e8f0e8}
+.destination-map-point-icon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:14px;background:#e3eae1;color:#255043;flex-shrink:0}
+.destination-map-point-icon.kind-event{background:#f3e3d7;color:#9a563b}
+.destination-map-pointlist button>span:nth-child(2){flex:1;min-width:0}
+.destination-map-pointlist strong{font-size:12px;line-height:1.4;display:block}
+.destination-map-pointlist small{font-size:11px;color:#647569;line-height:1.5;display:block;margin-top:4px}
+.destination-map-empty{padding:22px 12px;font-size:13px;line-height:1.7;color:#52695c}
+.destination-map-bottom{margin-top:auto;padding:15px 20px}
+.destination-map-bottom>p{font-size:12px;color:#9a563b;margin-bottom:8px}
+.destination-map-bottom-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.destination-map-bottom-links a{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:750}
+.destination-map-source{margin:12px 10px 4px;color:#50665b;font-size:11px;line-height:1.6}
+.map-landing-heading{max-width:1390px;padding:72px 35px 50px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:45px}
+.map-landing-heading>div{max-width:840px}.map-landing-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.15em;color:#87573e;font-weight:700}
+.map-landing-heading h1{font:normal clamp(45px,5.5vw,83px)/1.07 Georgia,serif;letter-spacing:-.053em;margin:20px 0}
+.map-landing-heading h1 em{color:#a16b47}
+.map-landing-heading p{max-width:650px;line-height:1.8;color:#4f665a;font-size:15px}
+.map-landing-secondary{display:flex;align-items:center;gap:11px;border-radius:99px;border:1px solid #b8c8bc;padding:14px 19px;font-size:12px;font-weight:750;white-space:nowrap}
+.destination-map-page{max-width:1440px;padding:0 26px;margin:0 auto 90px}
+.destination-map-page .destination-map-view,.destination-map-page .destination-map-canvas{min-height:620px}
+.destination-map-page .destination-map-pointlist{max-height:445px}
+.map-planning-banner{max-width:1320px;margin:40px auto 100px;padding:55px 55px;border-radius:35px 100px 35px 35px;background:#e5ede4;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.map-planning-banner h2{font:normal 37px Georgia,serif;margin:12px 0}.map-planning-banner p{color:#4b6757;font-size:14px}
+.map-planning-banner a{display:inline-flex;align-items:center;gap:12px;background:var(--forest);color:white;padding:15px 23px;border-radius:99px;font-size:12px;font-weight:750;white-space:nowrap}
+@media(max-width:1100px){.destination-map-layout{grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr)}}
+@media(max-width:850px){.map-landing-heading,.map-planning-banner{flex-direction:column;align-items:flex-start}.destination-map-layout{grid-template-columns:1fr}.destination-map-view,.destination-map-canvas,.destination-map-page .destination-map-view,.destination-map-page .destination-map-canvas{height:390px;min-height:390px}.destination-map-discovery{max-height:none}.destination-map-pointlist{max-height:250px}}
+@media(max-width:600px){.destination-button-primary{padding:11px 15px}.destination-map-experience{padding:9px;border-radius:24px}.destination-map-tools{flex-direction:column;align-items:stretch;padding:7px 4px 12px}.destination-map-filters{width:100%;padding-bottom:5px}.destination-map-filters button{font-size:11px;padding:10px 13px}.destination-map-geolocate{align-self:flex-start}.destination-map-view,.destination-map-canvas,.destination-map-page .destination-map-view,.destination-map-page .destination-map-canvas{height:345px;min-height:345px}.destination-map-maplabel{left:8px;top:9px;padding:9px 11px;font-size:10px}.destination-map-discovery-top{padding:22px 17px 9px}.destination-map-discovery-top h3{font-size:26px}.destination-map-pointlist{max-height:230px}.destination-map-pointlist button{min-height:68px}.destination-map-bottom{padding:13px 15px}.destination-map-source{font-size:10px}.map-landing-heading{padding:52px 22px 35px}.map-landing-heading h1{font-size:49px}.destination-map-page{padding:0 9px;margin-bottom:65px}.map-planning-banner{margin:25px 13px 75px;padding:35px 23px;border-radius:26px}.map-planning-banner h2{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){.destination-map-filters button,.destination-button-primary{transition:none!important}}
+
+/* Distinguish OSM attribution links without relying on color, for WCAG 2.1 AA. */
+.destination-map-view .leaflet-control-attribution a{text-decoration:underline!important;text-underline-offset:2px;color:#064666!important}
+
+/* 3D terrain stage: keep 2D visible until the WebGL style has rendered. */
+.map3d-stage{position:relative;isolation:isolate;min-height:480px}
+.map3d-stage>iframe{position:relative;z-index:1;width:100%;height:520px;display:block;border:0}
+.map3d-stage .map3d-overlay{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;z-index:3;border:0}
+.map3d-stage .map3d-status{position:absolute;top:20px;left:20px;right:20px;z-index:5;max-width:520px;padding:16px 19px;border-radius:16px;background:#fffef8;box-shadow:0 9px 25px #122a2850;color:#173b37;font-size:13px;line-height:1.7}
+.map3d-stage .map3d-status-error{border:1px solid #c6a18c}
+.map3d-stage .map3d-status button{display:inline-flex;align-items:center;gap:8px;margin-top:11px;border-radius:99px;padding:9px 14px;background:#173b37;color:#fff;font-weight:700}
+.map3d-stage .visual-map-caption{position:absolute;bottom:0;left:0;right:0;z-index:2}
+.map3d-stage .maplibregl-ctrl-attrib a{text-decoration:underline;text-underline-offset:2px}
+.map3d-shell{border-radius:26px;overflow:hidden}
+.map3d-shell .map3d-toolbar{background:#173b37;padding:16px 19px}
+.map3d-shell .map3d-control{border-radius:999px;min-height:41px;padding:10px 17px}
+.map3d-shell .map3d-control:disabled{opacity:.55;cursor:wait}
+@media(max-width:620px){.map3d-stage>iframe{height:440px}.map3d-stage{min-height:440px}.map3d-stage .map3d-status{left:10px;right:10px;top:12px;padding:14px}}
+
+/* Both maps share one frame. Never cover an interactive map with an invisible canvas. */
+.map3d-flat-wrap{position:relative;z-index:1;isolation:isolate}
+.map3d-flat{height:clamp(440px,64svh,680px);width:100%;background:#dce5dc}
+.map3d-stage .map3d-overlay[aria-hidden="true"]{pointer-events:none}
+.map3d-status button{display:inline-flex;align-items:center;gap:6px;min-height:40px;text-decoration:underline}
+.map3d-status{pointer-events:auto}
+.map3d-credit a,.map3d-links a{text-decoration:underline;text-underline-offset:3px}
+.map3d-links{display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 20px;background:#fff;color:var(--forest);font-size:13px}
+.map3d-links a{display:inline-flex;align-items:center;min-height:36px}
+.map3d-pin:focus-visible{outline:3px solid #173b37;outline-offset:3px}
+.map3d-shell .maplibregl-popup-content a{display:inline-block;text-decoration:underline;margin:8px 0}
+.map3d-shell .maplibregl-popup-content{padding:16px 28px 14px 14px}
+.map3d-shell .maplibregl-popup-close-button{font-size:20px;width:30px;height:30px}
+.map3d-shell .leaflet-container,.destination-map-experience .leaflet-container,.tourist-map.leaflet-container{background:#dce5dc}
+@media(max-width:480px){.map3d-toolbar{padding:14px 12px;gap:12px}.map3d-control{padding:9px 12px;min-height:44px}.map3d-links{display:grid;gap:5px}}
+.visual-photo .photo-context{position:absolute;top:12px;left:12px;max-width:calc(100% - 24px);padding:6px 9px;border-radius:9px;background:#102e2ce6;color:white;font:500 12px/1.4 sans-serif}
+.gallery-main > .visual-photo{height:100%}
+.gallery-main > .visual-photo img{object-position:center 45%}
+.editorial-explore-photo > img{width:100%;height:100%;object-fit:cover}
