@@ -53,6 +53,23 @@ psql_run < supabase/deploy/reviewed-additions.sql
 psql_run < supabase/audit/infra-postflight.sql
 psql_run < supabase/tests/event-trigger.sql
 psql_run < supabase/tests/route-versions.sql
+# Independently exercise the entire later release chain without changing the historical baseline tests.
+docker exec "$container" createdb -U postgres -T postgres release_chain
+release_psql() { docker exec -i "$container" psql -X -U postgres -d release_chain -v ON_ERROR_STOP=1 -q; }
+release_psql < supabase/tests/release-auth-fixture.sql
+for migration in supabase/migrations/20261028*.sql supabase/migrations/20261229030932_partner_intake_rate_limit.sql; do
+  release_psql < "$migration"
+done
+release_psql < supabase/tests/release-chain.sql
+mkdir -p .audit
+declare -a intake_workers=()
+for _ in {1..6}; do
+  release_psql < supabase/tests/partner-concurrent.sql >/dev/null &
+  intake_workers+=("$!")
+done
+for worker in "${intake_workers[@]}"; do wait "$worker"; done
+release_psql < supabase/tests/partner-concurrent-assert.sql
+printf 'Later release chain, MFA and concurrent partner-intake checks passed.\n'
 psql_run < supabase/seed.sql
 psql_run < supabase/seed.sql
 psql_run < supabase/tests/security.sql
