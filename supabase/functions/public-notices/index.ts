@@ -1,5 +1,7 @@
 const CNPJ = '17749896000109';
 const base = 'https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao';
+// The managed edge can take longer than a direct PNCP request; keep a bounded parallel deadline.
+const modalityTimeoutMs = 15_000;
 function accepted(origin: string) {
   try {
     const u = new URL(origin);
@@ -40,10 +42,14 @@ Deno.serve(async req => {
     url.searchParams.set('pagina','1');
     url.searchParams.set('tamanhoPagina','30');
     const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),6000);
+    const timer=setTimeout(()=>controller.abort(),modalityTimeoutMs);
+    let failureReason = 'network_failure';
     try {
       const response=await fetch(url,{signal:controller.signal,headers:{'Accept':'application/json'}});
-      if(!response.ok)throw new Error('unavailable');
+      // PNCP may legitimately respond with HTTP 204 for no matching publications.
+      if(response.status===204)return;
+      if(!response.ok){failureReason='http_'+response.status;throw new Error('unavailable');}
+      failureReason='invalid_response';
       const payload=await response.json();
       if(!Array.isArray(payload.data))throw new Error('invalid');
       for(const record of payload.data) {
@@ -62,7 +68,11 @@ Deno.serve(async req => {
           url:'https://pncp.gov.br/app/editais/'+CNPJ+'/'+year+'/'+sequence,
         });
       }
-    } catch { failures++; } finally { clearTimeout(timer); }
+    } catch {
+      failures++;
+      // Diagnostics contain only public modality and a bounded category, never payloads.
+      console.warn('PNCP modality failed', modality, controller.signal.aborted?'timeout':failureReason);
+    } finally { clearTimeout(timer); }
   }));
   items.sort((a,b)=>String(b.published_at).localeCompare(String(a.published_at)));
   return reply({items:items.slice(0,24),partial:failures>0,available:failures<modalities.length,

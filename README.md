@@ -1,5 +1,7 @@
 # Descubra SJDR
 
+**Estado atual (29/12/2026):** consulte a [homologação da candidata unificada](docs/HOMOLOGACAO_20261229.md) antes de usar os procedimentos históricos abaixo. O Cloud registra 11 migrations, não apenas as três originais; nenhuma deve ser reaplicada. A atualização não autoriza seed, reset, repair nem promoção prematura para produção.
+
 PWA turística com frontend público conectado ao Supabase: Home, mapa Leaflet, catálogo, detalhes de lugares, roteiros, favoritos, agenda e dicas. Sem Cloud configurado ou dados publicados reais, mostra estados de indisponibilidade/vazio; não substitui dados por demonstração. Configuração e limites em [docs/ETAPA2.md](docs/ETAPA2.md).
 
 ## Roteiro de avaliação local
